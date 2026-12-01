@@ -9932,6 +9932,7 @@ function closeNav(){
 // número. Sin esto, "Regresar" antes de que termine el reajuste del salto
 // anterior se quedaba peleando y el scroll no se movía.
 let corridaNav = 0;
+let terminarCorrida = null;   // cierra las escuchas de la corrida en curso
 
 function irASeccion(destino){
   const target = document.querySelector(destino);
@@ -9944,31 +9945,63 @@ function irASeccion(destino){
 
   closeNav();
 
+  if(terminarCorrida) terminarCorrida();
   const miCorrida = ++corridaNav;
   let cancelado = false;
-  function cancelar(){ cancelado = true; }
-  window.addEventListener('touchstart', cancelar, { once:true, passive:true });
-  window.addEventListener('wheel', cancelar, { once:true, passive:true });
-
-  function colocar(){
-    const y = target.getBoundingClientRect().top + window.pageYOffset - 12;
-    window.scrollTo({ top: Math.max(y, 0), behavior: 'auto' });
+  let observador = null;
+  function vigente(){ return !cancelado && corridaNav === miCorrida; }
+  function terminar(){
+    cancelado = true;
+    window.removeEventListener('touchstart', terminar);
+    window.removeEventListener('wheel', terminar);
+    window.removeEventListener('keydown', terminar);
+    document.removeEventListener('load', alCargar, true);
+    if(observador){ observador.disconnect(); observador = null; }
+    if(terminarCorrida === terminar) terminarCorrida = null;
   }
+  terminarCorrida = terminar;
+  window.addEventListener('touchstart', terminar, { passive:true });
+  window.addEventListener('wheel', terminar, { passive:true });
+  window.addEventListener('keydown', terminar);
 
-  const inicio = Date.now();
-  const DURACION = 1600; // ms que se sigue corrigiendo por si siguen cargando imágenes
-  function paso(){
-    if(cancelado || corridaNav !== miCorrida) return;
-    colocar();
-    if(Date.now() - inicio < DURACION){
-      requestAnimationFrame(paso);
+  // OJO: el <html> tiene scroll-behavior:smooth, y con behavior:'auto'
+  // el navegador lo hereda y DESLIZA. Al repetir esto cuadro a cuadro,
+  // cada llamada reiniciaba la animación y nunca llegaba al lugar: la
+  // sección quedaba a medio camino. 'instant' lo coloca de golpe.
+  function colocar(){
+    if(!vigente()) return;
+    const y = target.getBoundingClientRect().top + window.pageYOffset - 12;
+    if(Math.abs(window.pageYOffset - y) > 1){
+      window.scrollTo({ top: Math.max(y, 0), behavior: 'instant' });
     }
   }
 
+  // Imágenes que terminan de cargar tarde (conexión lenta del celular) o
+  // secciones que se ocultan al llegar las vigencias de la hoja cambian el
+  // alto de lo que hay arriba: en cuanto pase, se vuelve a colocar.
+  function alCargar(e){
+    if(e.target && e.target.tagName === 'IMG') requestAnimationFrame(colocar);
+  }
+  document.addEventListener('load', alCargar, true);
+  if(window.ResizeObserver){
+    observador = new ResizeObserver(function(){ requestAnimationFrame(colocar); });
+    observador.observe(document.body);
+  }
+
+  const inicio = Date.now();
+  const CUADRO_A_CUADRO = 1600; // ms corrigiendo en cada cuadro
+  const VIGILANCIA = 8000;      // ms escuchando cargas tardías y cambios de alto
+  function paso(){
+    if(!vigente()) return;
+    colocar();
+    if(Date.now() - inicio < CUADRO_A_CUADRO) requestAnimationFrame(paso);
+  }
+
   setTimeout(function(){       // apenas se cierra el menú
-    if(cancelado || corridaNav !== miCorrida) return;
+    if(!vigente()) return;
     requestAnimationFrame(paso);
   }, 80);
+  setTimeout(function(){ if(corridaNav === miCorrida) terminar(); }, VIGILANCIA);
 }
 
 // Botón flotante "← Regresar": cuando el vendedor toca un término que lo
@@ -9986,8 +10019,9 @@ function ocultarBotonVolver(){
 }
 function volverAtras(){
   if(posVolver === null) return;
-  corridaNav++; // cancela cualquier reajuste de scroll que siga corriendo del salto anterior
-  window.scrollTo({ top: posVolver, behavior:'auto' });
+  if(terminarCorrida) terminarCorrida(); // cancela el reajuste del salto anterior
+  corridaNav++;
+  window.scrollTo({ top: posVolver, behavior:'instant' });
   posVolver = null;
   ocultarBotonVolver();
 }
