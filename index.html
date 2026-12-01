@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Fuerza de Ventas">
 <meta name="application-name" content="Fuerza de Ventas">
-<meta name="theme-color" content="#073B4C">
+<meta name="theme-color" content="#3B0E8F">
 <link rel="manifest" href="manifest.json">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4396,15 +4396,223 @@
     .com-footer{padding:16px 18px 24px;}
     .com-toggle{padding:0 16px;}
   }
+
+  /* ═══════════════ TEMPORADA NAVIDEÑA · diciembre 2026 ═══════════════
+     Portada "En estas fiestas ¡Multiplica tus ventas!" con la mascota de
+     Totalplay con gorro navideño, nieve, esferas de apps y luces.
+     Para quitarla en enero: regresa el <div class="hero"> anterior y quita
+     la clase "navidad" del body; estos estilos dejan de aplicar solos. */
+  :root{
+    --nv-rojo:#FF1F5A;
+    --nv-rojo-osc:#C70D3D;
+    --nv-verde:#9BE22D;
+    --nv-oro:#FFC93C;
+    --nv-morado:#3B0E8F;
+    --nv-morado-osc:#24065E;
+  }
+
+  /* Nieve hecha solo con CSS (sin imágenes): capas de puntitos que caen. */
+  .nv-nieve{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      radial-gradient(3px 3px at 20px 30px, rgba(255,255,255,.9), transparent 60%),
+      radial-gradient(2px 2px at 90px 120px, rgba(255,255,255,.8), transparent 60%),
+      radial-gradient(3px 3px at 160px 60px, rgba(255,255,255,.7), transparent 60%),
+      radial-gradient(2px 2px at 230px 170px, rgba(255,255,255,.85), transparent 60%),
+      radial-gradient(4px 4px at 60px 200px, rgba(255,255,255,.55), transparent 60%),
+      radial-gradient(2px 2px at 190px 230px, rgba(255,255,255,.75), transparent 60%);
+    background-size:260px 260px;
+    animation:nvNieve 14s linear infinite;
+    opacity:.75;
+  }
+  .nv-nieve.lenta{
+    background-size:340px 340px;
+    animation-duration:24s;
+    opacity:.45;
+    filter:blur(.6px);
+  }
+  @keyframes nvNieve{
+    from{background-position:0 -260px, 0 -260px, 0 -260px, 0 -260px, 0 -260px, 0 -260px;}
+    to  {background-position:40px 260px, -30px 260px, 20px 260px, -20px 260px, 30px 260px, -40px 260px;}
+  }
+
+  .hero.navidad{
+    background:
+      radial-gradient(ellipse at 50% 115%, rgba(255,31,90,.28) 0%, transparent 55%),
+      radial-gradient(circle at 85% 10%, rgba(155,226,45,.16) 0%, transparent 40%),
+      linear-gradient(180deg, #4A12A8 0%, var(--nv-morado) 50%, var(--nv-morado-osc) 100%);
+    padding:30px 18px 58px;
+  }
+  .hero.navidad::before,.hero.navidad::after{display:none;}
+  .hero.navidad > *:not(.nv-nieve){position:relative;z-index:1;}
+  .nv-pildora{
+    display:inline-block;
+    border:2px solid rgba(255,255,255,.85);
+    border-radius:999px;
+    padding:6px 28px 7px;
+    font-weight:800;
+    font-style:italic;
+    line-height:1.02;
+    letter-spacing:.5px;
+    font-size:12px;
+  }
+  .nv-pildora b{display:block;font-size:19px;letter-spacing:0;}
+  .nv-titulo{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:800;
+    margin:16px 0 0;
+    line-height:.92;
+  }
+  .nv-titulo .l1{
+    display:block;
+    color:var(--nv-rojo);
+    font-size:clamp(36px, 10vw, 66px);
+    letter-spacing:1px;
+    text-shadow:0 3px 0 #fff, 0 8px 18px rgba(0,0,0,.35);
+  }
+  .nv-titulo .l2{
+    display:block;
+    color:#fff;
+    font-size:clamp(30px, 8.2vw, 54px);
+    margin-top:6px;
+    text-shadow:0 3px 0 var(--nv-rojo-osc), 0 8px 18px rgba(0,0,0,.35);
+  }
+  .nv-totalplayer{
+    font-family:'Baloo 2',sans-serif;
+    color:var(--nv-verde);
+    font-weight:800;
+    font-size:22px;
+    margin:16px 0 0;
+  }
+  .hero.navidad .subtitle{margin-top:4px;}
+  .nv-mascota{
+    display:block;
+    width:100%;
+    max-width:430px;
+    margin:12px auto -6px;
+    filter:drop-shadow(0 10px 22px rgba(0,0,0,.35));
+    animation:nvFlota 4.5s ease-in-out infinite;
+    transform-origin:50% 90%;
+  }
+  @keyframes nvFlota{
+    0%,100%{transform:translateY(0) rotate(0);}
+    50%{transform:translateY(-6px) rotate(-1deg);}
+  }
+  .hero.navidad .meta-chip{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);}
+  .hero.navidad .meta-chip.oro{background:var(--nv-oro);color:var(--nv-morado-osc);border-color:var(--nv-oro);}
+  body.navidad .wave path{fill:var(--sand);}
+
+  /* Tarjeta de apps convertida en esferas navideñas */
+  .app-stack.nv-esferas{padding:10px 16px 12px;flex-direction:column;gap:4px;}
+  .app-stack.nv-esferas img{display:block;width:100%;max-width:360px;height:auto;margin:0 auto;}
+  .app-stack.nv-esferas .nv-esf-txt{font-weight:800;font-size:13px;color:var(--nv-morado);}
+  .app-stack.nv-esferas .nv-esf-txt b{color:var(--nv-rojo);}
+
+  /* Serie de luces que cuelga bajo la portada */
+  .nv-luces{
+    display:flex;
+    justify-content:center;
+    gap:clamp(10px, 3.2vw, 22px);
+    padding:4px 12px 0;
+    margin:6px 0 4px;
+    position:relative;
+    overflow:hidden;
+  }
+  .nv-luces::before{
+    content:"";
+    position:absolute;
+    left:0;right:0;top:4px;
+    height:10px;
+    border-top:2px solid rgba(36,6,94,.35);
+    border-radius:50%;
+  }
+  .nv-luces i{
+    position:relative;
+    width:10px;height:15px;
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    margin-top:9px;
+    animation:nvLuz 2.4s ease-in-out infinite;
+  }
+  .nv-luces i:nth-child(4n+1){background:var(--nv-rojo);color:var(--nv-rojo);}
+  .nv-luces i:nth-child(4n+2){background:var(--nv-verde);color:var(--nv-verde);animation-delay:.6s;}
+  .nv-luces i:nth-child(4n+3){background:var(--nv-oro);color:var(--nv-oro);animation-delay:1.2s;}
+  .nv-luces i:nth-child(4n+4){background:#3FA9FF;color:#3FA9FF;animation-delay:1.8s;}
+  .nv-luces i::before{
+    content:"";
+    position:absolute;
+    top:-4px;left:2px;
+    width:6px;height:5px;
+    background:#5b4a7a;
+    border-radius:2px 2px 0 0;
+  }
+  @keyframes nvLuz{
+    0%,100%{box-shadow:0 0 4px 1px currentColor;opacity:1;}
+    50%{box-shadow:0 0 0 0 currentColor;opacity:.45;}
+  }
+
+  /* Pantalla de acceso con nieve y mascota */
+  body.navidad #lockScreen{
+    background:
+      radial-gradient(ellipse at 50% 120%, rgba(255,31,90,.30) 0%, transparent 55%),
+      linear-gradient(180deg, #4A12A8 0%, var(--nv-morado) 55%, var(--nv-morado-osc) 100%);
+  }
+  body.navidad #lockScreen::before,body.navidad #lockScreen::after{display:none;}
+  body.navidad #lockScreen .nv-nieve{position:fixed;}
+  body.navidad .lock-card{border-top:6px solid var(--nv-rojo);}
+  body.navidad .lock-button{background:var(--nv-rojo);}
+  body.navidad #hamburgerBtn{background:var(--nv-morado);box-shadow:0 4px 14px rgba(59,14,143,.45);}
+  body.navidad .lock-button:hover{background:var(--nv-rojo-osc);}
+  body.navidad .lock-welcome .wave-emoji img{width:130px;}
+  .nv-lock-mascota{
+    display:block;
+    width:96px;
+    height:auto;
+    margin:-12px auto 4px;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));
+  }
+  .nv-lock-saludo{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:800;
+    color:var(--nv-rojo);
+    font-size:14px;
+    margin:0 0 4px !important;
+  }
+
+  /* Detalles de temporada en secciones */
+  .nv-arbol-deco{
+    float:right;
+    width:62px;
+    height:auto;
+    margin:-6px 0 4px 10px;
+  }
+  body.navidad footer{
+    background:linear-gradient(180deg, var(--nv-morado) 0%, var(--nv-morado-osc) 100%);
+  }
+  .nv-footer-mascota{display:block;width:150px;height:auto;margin:0 auto 6px;}
+  .nv-felices{font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--nv-verde);font-size:16px;margin-top:6px;}
+
+  @media (max-width:520px){
+    .hero.navidad{padding:26px 14px 54px;}
+    .nv-mascota{max-width:340px;}
+    .nv-arbol-deco{width:48px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .nv-nieve,.nv-mascota,.nv-luces i{animation:none !important;}
+  }
 </style>
 </head>
-<body>
+<body class="navidad">
 
 <div id="lockScreen">
+  <div class="nv-nieve" aria-hidden="true"></div>
+  <div class="nv-nieve lenta" aria-hidden="true"></div>
   <div class="lock-card">
     <div id="lockForm">
       <div id="pasoNumero">
-        <div class="lock-icon">🔒</div>
+        <img class="nv-lock-mascota" src="navidad-mascota-caja.webp" alt="Mascota Totalplay con gorro navideño">
+        <p class="nv-lock-saludo">🎄 ¡Felices fiestas, Totalplayer!</p>
         <h2>Acceso exclusivo</h2>
         <p id="lockSubtitle">Ingresa tu número de empleado</p>
         <input type="text" id="empInput" class="lock-input" placeholder="Número de empleado" autocapitalize="characters" autocomplete="off">
@@ -4464,7 +4672,7 @@
       <div id="diagCaja" class="diag-caja" style="display:none;"></div>
     </div>
     <div id="lockWelcome" class="lock-welcome">
-      <div class="wave-emoji"><img src="data:image/png;base64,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" alt="Mascota Totalplay"></div>
+      <div class="wave-emoji"><img src="navidad-mascota-caja.webp" alt="Mascota Totalplay con gorro navideño"></div>
       <h2>¡Bienvenido(a)!</h2>
       <p style="margin-bottom:4px;">Qué gusto verte,</p>
       <p class="name" style="font-size:19px;font-weight:700;margin-bottom:4px;" id="welcomeName"></p>
@@ -4508,7 +4716,7 @@
     <a href="#up-faq" onclick="closeNav()"><span class="nav-icon">❓</span>Dudas comunes</a>
   </div>
   <a href="#foxone-seccion" id="navFoxOne" onclick="closeNav()"><span class="nav-icon">⚽</span>FOX ONE · $145 al mes</a>
-  <a href="#combo3-seccion" id="navCombo3" onclick="closeNav()"><span class="nav-icon">🔥</span>Combo 3 Apps · $209</a>
+  <a href="#combo3-seccion" id="navCombo3" onclick="closeNav()"><span class="nav-icon">🎁</span>Combo 3 Apps · $209</a>
   <a href="#beisbol-seccion" id="navBeisbol" onclick="closeNav()"><span class="nav-icon">⚾</span>1Baseball Network · Sin costo</a>
   <a href="#dazn-seccion" id="navDazn" onclick="closeNav()"><span class="nav-icon">🏈</span>NFL Game Pass en DAZN</a>
   <a href="#paramount-seccion" id="navParamount" onclick="closeNav()"><span class="nav-icon">🥊</span>UFC y ZUFFA · Paramount+ $119</a>
@@ -4557,7 +4765,7 @@
   <a href="#manteleta-seccion" id="navManteleta" onclick="closeNav()"><span class="nav-icon">📋</span>Manteleta · Oferta Base</a>
 
   <button type="button" class="nav-parent" id="navConsecutivo" onclick="toggleSubmenu(this)">
-    <span class="nav-icon">🏆</span>Consecutivo de Promociones
+    <span class="nav-icon">🎄</span>Consecutivo de Promociones
     <span class="nav-caret">▾</span>
   </button>
   <div class="nav-submenu" id="navConsecutivoSub">
@@ -4565,7 +4773,6 @@
     <a href="#lealtad" onclick="closeNav()"><span class="nav-icon">🏆</span>Descuento por Lealtad</a>
     <a href="#activacion" onclick="closeNav()"><span class="nav-icon">🎁</span>Activación Sin Costo</a>
     <a href="#portabilidad" onclick="closeNav()"><span class="nav-icon">📱</span>Descuento de Portabilidad</a>
-    <a href="#experiencia100" onclick="closeNav()"><span class="nav-icon">📺</span>Tu Experiencia al 100</a>
     <a href="#tv-incluido" id="navTvIncluido" onclick="closeNav()"><span class="nav-icon">📡</span>Nuevo Totalplay TV Incluido</a>
     <a href="#tv-adicional" onclick="closeNav()"><span class="nav-icon">➕</span>Nuevo Totalplay TV Adicional</a>
     <a href="#tv-50" id="navTv50" onclick="closeNav()"><span class="nav-icon">📺</span>Nuevo Totalplay TV por $50</a>
@@ -4596,27 +4803,33 @@
 
 <div class="page" id="inicio">
 
-  <div class="hero">
-    <img class="hero-logo" src="hero-diversion-incluida.jpg" alt="La Diversión Ya Está Incluida · Oferta Residencial">
-    <p class="subtitle">Porque una app nunca es suficiente: recomienda el plan ideal y dale a tu cliente hasta 5 apps incluidas para que la diversión no tenga pausa.</p>
+  <!-- Portada de temporada: "En estas fiestas ¡Multiplica tus ventas!" (diciembre 2026).
+       La portada anterior era <img class="hero-logo" src="hero-diversion-incluida.jpg">. -->
+  <div class="hero navidad">
+    <div class="nv-nieve" aria-hidden="true"></div>
+    <div class="nv-nieve lenta" aria-hidden="true"></div>
+    <span class="nv-pildora">OFERTA<b>RESIDENCIAL</b></span>
+    <h1 class="nv-titulo"><span class="l1">En estas fiestas</span><span class="l2">¡Multiplica tus ventas!</span></h1>
+    <p class="nv-totalplayer">¡Totalplayer!</p>
+    <p class="subtitle">Haz que tus ventas brillen esta Navidad: recomienda el plan ideal y dale a tu cliente <strong>hasta 5 apps incluidas</strong>.</p>
+    <img class="nv-mascota" src="navidad-mascota.webp" width="720" height="520" alt="La mascota de Totalplay con gorro navideño saliendo de un regalo, rodeada de regalos y un árbol de Navidad">
     <div class="meta-row">
       <span class="meta-chip">Alcance: Nacional</span>
-      <span class="meta-chip">Vigencia: 15 octubre 2026</span>
+      <span class="meta-chip oro">Vigencia: 31 diciembre 2026</span>
       <span class="meta-chip">#VamosPorLaVenta</span>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 900 60" preserveAspectRatio="none"><path d="M0,20 C150,60 300,0 450,20 C600,40 750,0 900,20 L900,60 L0,60 Z"></path></svg>
 
   <div class="app-stack-wrap">
-    <div class="app-stack">
-      <div class="app-pill"><span class="app-dot d-red"></span>Netflix</div>
-      <div class="app-pill"><span class="app-dot d-black"></span>Apple TV</div>
-      <div class="app-pill"><span class="app-dot d-navy"></span>HBO Max</div>
-      <div class="app-pill"><span class="app-dot d-blue"></span>Disney+</div>
-      <div class="app-pill"><span class="app-dot d-purple"></span>Universal+</div>
+    <div class="app-stack nv-esferas">
+      <img src="navidad-esferas.webp" width="640" height="372" alt="Esferas navideñas con Apple TV, Netflix, Universal+, HBO Max y Disney+">
+      <div class="nv-esf-txt">Netflix · Apple TV · HBO Max · Disney+ · Universal+ · <b>¡hasta 5 apps!</b></div>
     </div>
-    <div class="plus-label">Elige la(s) que quieras, según disponibilidad del plan 🍿</div>
+    <div class="plus-label">Elige la(s) que quieras, según disponibilidad del plan 🎁</div>
   </div>
+
+  <div class="nv-luces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
   <div class="aviso-cambios" id="avisoCambios" style="display:none;">
     <button class="aviso-cerrar" onclick="cerrarAvisoCambios()" aria-label="Cerrar aviso">✕</button>
@@ -5043,13 +5256,13 @@
   <section class="block" id="combo3-seccion" style="padding:14px 16px 10px;">
     <div class="c3-block">
       <div class="c3-top" id="c3-titulo">
-        <span class="c3-tag">🔥 Promo del mes</span>
+        <span class="c3-tag">🎁 Promo navideña</span>
         <span class="c3-tag" style="background:#fff;color:#2B1470;">Combo Especial 3 Apps</span>
       </div>
       <img class="c3-titulo-img" src="combo3-titulo.jpg" alt="Triple poder para tu venta">
       <p class="c3-lema">Un combo, tres universos: <strong>Disney+, Apple TV y Amazon Prime por solo $209 al mes.</strong> Triple poder para cerrar tu venta y obtener más comisiones. 💪</p>
       <div class="c3-chips">
-        <span data-vigencia-texto>Vigente del 1 al 30 de noviembre de 2026.</span>
+        <span data-vigencia-texto>Vigente del 1 al 31 de diciembre de 2026.</span>
         <span>🇲🇽 Nacional</span>
         <span>👥 Clientes nuevos y actuales</span>
         <span>📶 Planes de 100 a 10,000 megas</span>
@@ -5082,16 +5295,16 @@
       <div class="c3-sub">🍿 ¿Qué puede ver tu cliente?</div>
       <div class="c3-posters">
         <figure class="c3-poster">
-          <img class="zoomable" src="combo3-ahs13.jpg" data-titulo="American Horror Story 13 · Disney+" alt="American Horror Story 13, en Disney+" loading="lazy">
-          <figcaption>American Horror Story 13<span>Disney+</span></figcaption>
+          <img class="zoomable" src="combo3-todovale.jpg" data-titulo="Todo vale · Hulu en Disney+" alt="Todo vale, de Hulu, ya disponible en Disney+" loading="lazy">
+          <figcaption>Todo vale<span>Hulu en Disney+</span></figcaption>
         </figure>
         <figure class="c3-poster">
-          <img class="zoomable" src="combo3-tedlasso.jpg" data-titulo="Ted Lasso · Apple TV" alt="Ted Lasso, en Apple TV" loading="lazy">
-          <figcaption>Ted Lasso<span>Apple TV</span></figcaption>
+          <img class="zoomable" src="combo3-serheumann.jpg" data-titulo="Ser Heumann · Apple TV" alt="Ser Heumann, en Apple TV" loading="lazy">
+          <figcaption>Ser Heumann<span>Apple TV</span></figcaption>
         </figure>
         <figure class="c3-poster">
-          <img class="zoomable" src="combo3-carrie.jpg" data-titulo="Carrie · Amazon Prime" alt="Carrie, original de Amazon Prime" loading="lazy">
-          <figcaption>Carrie<span>Amazon Prime</span></figcaption>
+          <img class="zoomable" src="combo3-anillos.jpg" data-titulo="The Lord of the Rings: The Rings of Power · Amazon Prime" alt="The Lord of the Rings: The Rings of Power, nueva temporada en Amazon Prime" loading="lazy">
+          <figcaption>The Rings of Power<span>Amazon Prime · nueva temporada</span></figcaption>
         </figure>
       </div>
       <div class="conoce-fila centro">
@@ -5164,13 +5377,13 @@
 
       <div class="c3-cta">
         <h4>Triple poder = más ventas y más comisiones 🚀</h4>
-        <p>Ofrécelo en cada visita y en cada llamada. Tienes hasta el <span data-vigencia-fin="corta">30 de noviembre</span>.</p>
+        <p>El regalo perfecto para esta Navidad: ofrécelo en cada visita y en cada llamada. Tienes hasta el <span data-vigencia-fin="corta">31 de diciembre</span>.</p>
         <div class="c3-cta-btns">
           <a href="#" class="gl-btn wa" onclick="return c3Compartir()">📲 Mándale la promo por WhatsApp</a>
           <a href="#planes" class="gl-btn ver">📶 Ver Planes y Megas</a>
         </div>
       </div>
-      <p class="c3-nota">Comunicado Residencial Nacional "Triple poder para tu venta" · <span data-vigencia-rango>Del 1 al 30 de noviembre de 2026</span> · Material de uso interno.</p>
+      <p class="c3-nota">Comunicado Residencial Nacional "Triple poder para tu venta" · <span data-vigencia-rango>Del 1 al 31 de diciembre de 2026</span> · Material de uso interno.</p>
     </div>
   </section>
 
@@ -5551,7 +5764,7 @@
         <a class="tips-nav-card" href="#tips-apps-seccion">
           <span class="tnc-icon">🎬</span>
           <h4>Destacados de tus apps</h4>
-          <p>Los estrenos de octubre en Apple TV, Disney+, Netflix, HBO Max, Universal+ y Amazon Prime, y en qué planes viene cada una.</p>
+          <p>Lo más nuevo en Apple TV, Disney+, Netflix, HBO Max, Universal+ y Amazon Prime, y en qué planes viene cada una.</p>
           <span class="tnc-go">Ver estrenos →</span>
         </a>
       </div>
@@ -5565,7 +5778,7 @@
         <span class="sb-tag">🔥 Refuerzo de Ventas</span>
         <h3>Haz que cada venta<br><em>valga más</em></h3>
         <p class="sb-sub">No vendas solo internet — ofrece una experiencia completa de entretenimiento para toda la familia.</p>
-        <div class="sb-vigencia">📅 Vigencia: <span data-vigencia-fin>30 de noviembre de 2026</span></div>
+        <div class="sb-vigencia">📅 Vigencia: <span data-vigencia-fin>31 de diciembre de 2026</span></div>
       </div>
 
       <div class="sb-tip">
@@ -5669,6 +5882,7 @@
           <div class="ta-pp">$799<small>/mes</small></div>
           <span class="ta-badge-life">✦ Netflix y Apple TV de por vida</span>
           <div class="ta-extra">+ Universal+ incluido sus primeros <b>5 meses</b></div>
+          <div class="ta-extra">🎁 + <b>Nuevo Totalplay TV incluido</b></div>
           <div class="ta-calc">
             <div><span>- Descuento lealtad</span><span class="ta-neg">-$40</span></div>
           </div>
@@ -5723,7 +5937,7 @@
       </div>
 
       <div class="ta-closing">
-        <p>¡Con el plan de <strong>350 megas</strong> en 2P y 3P, por solo <strong>$100 más al mes</strong> que el de 250, tu cliente se lleva <strong>Netflix y Apple TV incluidos de por vida</strong>, y Universal+ sus primeros meses sin costo!</p>
+        <p>¡Con el plan de <strong>350 megas</strong> en 2P y 3P, por solo <strong>$100 más al mes</strong> que el de 250, tu cliente se lleva <strong>Netflix y Apple TV incluidos de por vida</strong>, y Universal+ sus primeros meses sin costo! Y en diciembre, con TV, <strong>el Nuevo Totalplay TV va incluido</strong>. 🎁</p>
         <div class="ta-ahorro">Al año ahorra $2,988</div>
       </div>
     </div>
@@ -5737,7 +5951,7 @@
 
       <div class="tc-insight">
         <span class="tc-ico">📺</span>
-        <p><strong>Con TV:</strong> al terminar los 5 meses de apps sin costo, un cliente con el plan de <strong>150 megas</strong> que se queda con sus 3 apps <strong>paga $59 más al mes</strong> que si hubiera contratado el plan de <strong>350 megas</strong>, y con menos de la mitad de velocidad.</p>
+        <p><strong>Con TV:</strong> al terminar los 5 meses de apps sin costo, un cliente con el plan de <strong>150 megas</strong> que se queda con sus 3 apps <strong>paga $59 más al mes</strong> que si hubiera contratado el plan de <strong>350 megas</strong>, con menos de la mitad de velocidad y sin el Nuevo Totalplay TV que el de 350 trae incluido.</p>
       </div>
       <div class="tc-compare">
         <div class="tc-plan">
@@ -5748,7 +5962,7 @@
           </div>
         </div>
         <div class="tc-plan tc-350">
-          <h4>350 megas · Netflix y Apple TV incluidos</h4>
+          <h4>350 megas · Netflix, Apple TV y Nuevo Totalplay TV incluidos</h4>
           <div class="tc-steps">
             <div class="tc-step"><span class="tc-step-label">Mes 1 a 5 · con Universal+ incluido</span><span class="tc-step-price">$799</span></div>
             <div class="tc-step"><span class="tc-step-label">Mes 6 en adelante · con lealtad</span><span class="tc-step-price">$759</span></div>
@@ -6490,7 +6704,7 @@
   </section>
 
   <section class="block" id="planes">
-    <div class="section-eyebrow">Planes con promoción · Buen Mes del 2 al 30 de noviembre de 2026</div>
+    <div class="section-eyebrow">🎄 Planes con promoción · En estas fiestas, del 1 al 31 de diciembre de 2026</div>
     <h2 class="section-title" id="planes-titulo">Totalplayer: TV + Internet o solo Internet</h2>
 
     <div class="tab-toggle">
@@ -6561,9 +6775,11 @@
         <div class="plan-card">
           <div class="megas" id="plan350-titulo">350<span>Megas simétricos</span></div>
           <div class="price">$799<small>/mes</small></div>
+          <div class="extra">🎁 Regresa el Nuevo Totalplay TV</div>
           <ul class="plan-feats">
             <li>+190 canales (122 HD)</li>
             <li><a class="gl-link" href="#gl-anytime">+69h Anytime</a></li>
+            <li>Nuevo Totalplay TV (VSB) incluido</li>
           </ul>
           <div class="card-apps"><span class="tag">Netflix</span><span class="tag temp">Universal+ · 5 meses</span><span class="tag">Apple TV</span></div>
           <a class="ads-badge ads gl-link" href="#gl-streaming-anuncios">Con anuncios</a>
@@ -6622,7 +6838,7 @@
           <a class="ads-badge ads gl-link" href="#gl-streaming-anuncios">Con anuncios</a>
         </div>
       </div>
-      <p style="font-size:11.5px;color:#5b7a85;margin-top:14px;">Apps con etiqueta ámbar son promocionales (tiempo limitado); el resto se mantienen incluidas de forma indefinida. En todos los planes las apps se incluyen en su versión con anuncios (Netflix y Disney+ Estándar con anuncios, HBO Max Básico con anuncios, Universal+ con anuncios). En 100 Megas el cliente elige HBO Max o Universal+; en 250 Megas puede elegir el plan con 3 apps ($699) o solo con Netflix ($779). En 250, 350, 1,000, 5,000 y 10,000 Megas recuerda modelar el <strong>Precio Especial</strong> para llegar al precio señalado.</p>
+      <p style="font-size:11.5px;color:#5b7a85;margin-top:14px;">Apps con etiqueta ámbar son promocionales (tiempo limitado); el resto se mantienen incluidas de forma indefinida. En todos los planes las apps se incluyen en su versión con anuncios (Netflix y Disney+ Estándar con anuncios, HBO Max Básico con anuncios, Universal+ con anuncios). En 100 Megas el cliente elige HBO Max o Universal+; en 250 Megas puede elegir el plan con 3 apps ($699) o solo con Netflix ($779). Desde 350 Megas el plan con TV trae el <strong>Nuevo Totalplay TV incluido</strong> como TV principal. En 250, 350, 5,000 y 10,000 Megas recuerda modelar el <strong>Precio Especial</strong> para llegar al precio señalado; en 1,000 Megas <strong>ya no es necesario</strong>.</p>
     </div>
 
     <div id="net" class="tab-panel">
@@ -6716,7 +6932,7 @@
           <a class="ads-badge ads gl-link" href="#gl-streaming-anuncios">Con anuncios</a>
         </div>
       </div>
-      <p style="font-size:11.5px;color:#5b7a85;margin-top:14px;">Apps con etiqueta ámbar son promocionales (tiempo limitado); el resto se mantienen incluidas de forma indefinida. En 500 Megas el plan no incluye HBO Max. En todos los planes las apps se incluyen en su versión con anuncios (Netflix Estándar con anuncios, HBO Max Básico con anuncios, Universal+ con anuncios). En 100 Megas el cliente elige HBO Max o Universal+; en 250 Megas puede elegir el plan con 3 apps ($560) o solo con Netflix ($640). En 250, 350, 1,000, 5,000 y 10,000 Megas recuerda modelar el <strong>Precio Especial</strong> para llegar al precio señalado.</p>
+      <p style="font-size:11.5px;color:#5b7a85;margin-top:14px;">Apps con etiqueta ámbar son promocionales (tiempo limitado); el resto se mantienen incluidas de forma indefinida. En 500 Megas el plan no incluye HBO Max. En todos los planes las apps se incluyen en su versión con anuncios (Netflix Estándar con anuncios, HBO Max Básico con anuncios, Universal+ con anuncios). En 100 Megas el cliente elige HBO Max o Universal+; en 250 Megas puede elegir el plan con 3 apps ($560) o solo con Netflix ($640). En 250, 350, 5,000 y 10,000 Megas recuerda modelar el <strong>Precio Especial</strong> para llegar al precio señalado; en 1,000 Megas <strong>ya no es necesario</strong>.</p>
     </div>
   </section>
 
@@ -6746,7 +6962,7 @@
       </div>
       <div class="promo-item">
         <div class="promo-icon">%</div>
-        <div><h3>Precio Especial</h3><p>Exclusivo en planes 250, 350, 1,000, 5,000 y 10,000 Megas. Convive con todas las promos.</p></div>
+        <div><h3>Precio Especial</h3><p>Exclusivo en planes 250, 350, 5,000 y 10,000 Megas (en 1,000 ya no se modela). Convive con todas las promos.</p></div>
       </div>
     </div>
   </section>
@@ -6754,18 +6970,20 @@
   <section class="block" id="descuento-especial">
     <div class="section-eyebrow">Alternativa sin Más Apps</div>
     <h2 class="section-title">Descuento Especial por 5 meses</h2>
-    <p style="margin-top:-8px;font-size:13px;color:#3d5a63;">El cliente elige entre el streaming en promoción <strong>o</strong> este descuento — no se combinan.</p>
+    <p style="margin-top:-8px;font-size:13px;color:#3d5a63;">Solo para <strong>clientes nuevos</strong>. El cliente elige entre el streaming en promoción <strong>o</strong> este descuento — no se combinan. En diciembre <strong>solo aplica en 150 y 250 Megas</strong>.</p>
     <div class="table-scroll">
     <table class="discount-table">
       <tr><th>Plan</th><th>TV + Internet</th><th>Internet</th></tr>
+      <tr><td>100 Megas</td><td>N/A</td><td>N/A</td></tr>
       <tr><td>150 Megas</td><td>$60</td><td>$60</td></tr>
       <tr><td>250 Megas</td><td>$60</td><td>$60</td></tr>
-      <tr><td>350 Megas</td><td>$70</td><td>$70</td></tr>
-      <tr><td>500 Megas</td><td>N/A</td><td>$70</td></tr>
-      <tr><td>1,000 Megas</td><td>$150</td><td>$150</td></tr>
+      <tr><td>350 Megas</td><td>N/A</td><td>N/A</td></tr>
+      <tr><td>500 Megas</td><td>N/A</td><td>N/A</td></tr>
+      <tr><td>1,000 Megas</td><td>N/A</td><td>N/A</td></tr>
       <tr><td>5,000 / 10,000 Megas</td><td>N/A</td><td>N/A</td></tr>
     </table>
     </div>
+    <p style="font-size:12px;color:#5b7a85;margin:10px 0 0;">⚠️ <strong>Finaliza:</strong> el Descuento Especial por 5 meses en planes de 350 a 1,000 Megas ya no está disponible. Modela como: <strong>DESCUENTO ESPECIAL POR 5 MESES</strong>.</p>
   </section>
 
   <section class="block" id="reglas">
@@ -6778,7 +6996,7 @@
           <li>Descuento por lealtad</li>
           <li>Promociones sobre Nuevo Totalplay TV</li>
           <li>Adicionales de contenido e instalables</li>
-          <li>Precio Especial (250, 350, 1,000, 5,000 y 10,000 Megas)</li>
+          <li>Precio Especial (250, 350, 5,000 y 10,000 Megas)</li>
           <li>Descuento de portabilidad ($200 y $100)</li>
           <li>Plan 500 Megas con VSB y Totalplay Surround incluidos</li>
         </ul>
@@ -6807,11 +7025,21 @@
         </ul>
       </div>
       <div class="rule-card yes">
+        <h4>Precio Especial</h4>
+        <ul>
+          <li>Exclusivo en planes de 250, 350, 5,000 y 10,000 Megas, TV + Internet e Internet</li>
+          <li>Se debe modelar para llegar al precio marcado del plan; en 1,000 Megas ya no es necesario</li>
+          <li>Aplica en oferta base, con Netflix (Estándar con anuncios, Estándar, Premium), Amazon, HBO Max Básico con anuncios, Apple TV y Disney+ Estándar con anuncios</li>
+          <li>Convive con todas las promociones disponibles</li>
+          <li>Modela como: <strong>PRECIO ESPECIAL</strong></li>
+        </ul>
+      </div>
+      <div class="rule-card yes">
         <h4>Descuento 5 meses · Sí convive con</h4>
         <ul>
           <li>Descuento por lealtad</li>
           <li>Promociones sobre adicionales de contenido e instalables</li>
-          <li>Precio Especial en 250, 350 y 1,000 Megas</li>
+          <li>Precio Especial en 250 Megas</li>
         </ul>
       </div>
       <div class="rule-card yes">
@@ -7101,14 +7329,15 @@
         </figure>
       </div>
 
-      <p style="font-size:11.5px;color:#5b7a85;margin:16px 0 0;">Oferta base · <span data-vigencia-rango>Del 2 al 30 de noviembre de 2026</span> · Nacional. La disponibilidad de canales puede variar por ciudad debido a restricciones de transmisión.</p>
+      <p style="font-size:11.5px;color:#5b7a85;margin:16px 0 0;">Oferta base · <span data-vigencia-rango>Del 2 de noviembre al 31 de diciembre de 2026</span> · Nacional. La disponibilidad de canales puede variar por ciudad debido a restricciones de transmisión.</p>
     </div>
   </section>
 
   <section class="block" id="consecutivo" style="background:linear-gradient(180deg,var(--foam),var(--sand));border-radius:28px;margin:0 16px 30px;">
-    <div class="section-eyebrow" data-vigencia-texto>Vigente del 1 al 30 de noviembre de 2026.</div>
-    <h2 class="section-title">🎒 Consecutivo de Promociones</h2>
-    <p class="promo-hero">¡Totalplayer! Complementa tu oferta con estas promociones y cierra más ventas: súmalas al plan de tu cliente y conviértelas en tu mejor argumento para cerrar.</p>
+    <img class="nv-arbol-deco" src="navidad-arbol.webp" alt="" loading="lazy">
+    <div class="section-eyebrow" data-vigencia-texto>Vigente del 1 al 31 de diciembre de 2026.</div>
+    <h2 class="section-title">🎄 Consecutivo de Promociones</h2>
+    <p class="promo-hero">¡Totalplayer! Última vuelta del año, pero todavía hay mucho por ganar. Que diciembre sea el mes de los grandes cierres, las metas cumplidas y los resultados que merecen celebración: suma estas promociones al plan de tu cliente y conviértelas en tu mejor argumento para cerrar.</p>
 
     <div class="promo-block" id="lealtad">
       <h3>🏆 Descuento por Lealtad</h3>
@@ -7156,38 +7385,16 @@
         <span class="model-code">Centro de Soluciones (Portabilidad) modela: DESCUENTO POR PORTABILIDAD</span>
       </div>
 
-      <div class="promo-card" id="experiencia100">
-        <h3>📺 Tu Experiencia al 100</h3>
-        <p class="price-tag">+$100 al mes</p>
-        <ul>
-          <li>Nuevo Totalplay TV (VSB) como equipo principal.</li>
-          <li>Planes de TV de 150 a 350 Megas.</li>
-          <li>El cliente paga $100 adicionales a su plan, por tiempo indefinido.</li>
-          <li>Clientes nuevos y actuales.</li>
-          <li>Convive con otras promociones de adicionales de contenido e instalables.</li>
-          <li>Aplica en oferta base, con Netflix, Amazon, Disney+, HBO Max Básico, Apple TV y NFL Game Pass en DAZN incluidos.</li>
-        </ul>
-        <span class="model-code">TU EXPERIENCIA AL 100</span>
-        <details class="lose-details">
-          <summary>El cliente pierde la promo si…</summary>
-          <ul>
-            <li>Cae en morosidad</li>
-            <li>Cancela el servicio</li>
-            <li>Cambia a un plan no elegible</li>
-          </ul>
-        </details>
-      </div>
-
       <div class="promo-card" id="tv-incluido">
         <h3 id="tvIncluidoTitulo">📡 Nuevo Totalplay TV Incluido</h3>
-        <p class="price-tag">Desde 500 Megas</p>
+        <p class="price-tag">Desde 350 Megas</p>
         <ul>
-          <li>Planes de TV de <strong>500 a 10,000 Megas</strong>: el cliente recibe el Nuevo Totalplay TV incluido como TV principal, en lugar de la caja 4K.</li>
+          <li>Planes de TV de <strong>350 a 10,000 Megas</strong>: el cliente recibe el Nuevo Totalplay TV incluido como TV principal, en lugar de la caja 4K.</li>
           <li>Clientes nuevos y actuales.</li>
           <li>Convive con otras promociones de adicionales de contenido e instalables.</li>
           <li>Aplica en oferta base, Netflix, Amazon, Disney+, HBO Max Básico, Apple TV y NFL Game Pass en DAZN incluidos.</li>
         </ul>
-        <div class="mod-tip">💡 <strong>Argumento de venta:</strong> desde 500 Megas, el VSB ya va incluido como TV principal. Es el mejor pretexto para subir a tu cliente de 350 a 500 Megas.</div>
+        <div class="mod-tip">💡 <strong>Argumento de venta:</strong> en diciembre el VSB vuelve a ir incluido desde 350 Megas. Es el mejor pretexto para subir a tu cliente de 150 o 250 a 350 Megas: más velocidad, Netflix y Apple TV de por vida y el Nuevo Totalplay TV de regalo.</div>
         <span class="model-code">NUEVO TOTALPLAY TV INCLUIDO</span>
         <details class="lose-details">
           <summary>El cliente pierde la promo si…</summary>
@@ -7203,7 +7410,7 @@
         <p class="price-tag">+$199 al mes</p>
         <ul>
           <li>Como servicio de TV adicional, en planes con TV de 100 a 10,000 Megas.</li>
-          <li>El cliente paga $199 adicionales a su plan, por tiempo indefinido.</li>
+          <li>El cliente paga $199 adicionales a su plan (Frontera: $186), por tiempo indefinido.</li>
           <li>Clientes nuevos y actuales.</li>
           <li>Convive con otras promociones de adicionales de contenido e instalables.</li>
           <li>Solo aplica en la 1ª TV adicional; la 2ª se cobra a precio regular ($280).</li>
@@ -7224,7 +7431,7 @@
         <h3 id="tv50Titulo">📺 Nuevo Totalplay TV por $50</h3>
         <p class="price-tag">+$50 al mes</p>
         <ul>
-          <li>Planes con TV de <strong>250 y 350 Megas</strong>: el cliente recibe el Nuevo Totalplay TV incluido como TV principal, en lugar de la caja 4K, por <strong>$50 adicionales</strong> al costo del plan.</li>
+          <li>Planes con TV de <strong>250 Megas</strong>: el cliente recibe el Nuevo Totalplay TV incluido como TV principal, en lugar de la caja 4K, por <strong>$50 adicionales</strong> al costo del plan (Frontera: $47).</li>
           <li>Clientes nuevos y actuales.</li>
           <li>Convive con otras promociones de adicionales de contenido e instalables.</li>
           <li>No convive con otras promociones sobre Nuevo Totalplay TV como TV principal.</li>
@@ -7245,13 +7452,13 @@
         <h3 id="kitVsbTitulo">🔊 Kit VSB + Totalplay Surround</h3>
         <p class="price-tag">$249 al mes</p>
         <ul>
-          <li>Planes de <strong>150 a 350 Megas</strong>: el cliente recibe el Nuevo Totalplay TV incluido como TV principal, en lugar de la caja 4K, y además las bocinas <a class="gl-link" href="#gl-surround">Totalplay Surround</a>, por <strong>$249 al mes</strong>.</li>
+          <li>Planes de <strong>150 a 350 Megas</strong>: el cliente recibe el Nuevo Totalplay TV incluido como TV principal, en lugar de la caja 4K, y además las bocinas <a class="gl-link" href="#gl-surround">Totalplay Surround</a>, por <strong>$249 al mes</strong> (Frontera: $232).</li>
           <li>Clientes nuevos y actuales.</li>
           <li>Convive con otras promociones de adicionales de contenido e instalables.</li>
           <li>No convive con otras promociones sobre Nuevo Totalplay TV como TV principal, ni con promociones de Totalplay Surround.</li>
           <li>Aplica en oferta base, Netflix, Amazon, Disney+, HBO Max Básico, Apple TV y NFL Game Pass en DAZN incluidos.</li>
         </ul>
-        <span class="model-code">KIT VIDEO SOUND BOX + TOTALPLAY SURROUND</span>
+        <span class="model-code">KIT VSB + TOTALPLAY SURROUND</span>
         <details class="lose-details">
           <summary>El cliente pierde la promo si…</summary>
           <ul>
@@ -7305,7 +7512,7 @@
 
     <div class="promo-block" id="promo-contenido">
       <h3 id="promoContenidoTitulo">🎒 Promociones de Contenido</h3>
-      <p style="font-size:13.5px;color:#3d5a63;margin:-4px 0 16px;">Tres apps, mismo truco: <strong>50% de descuento en los primeros meses</strong> para que el cliente las pruebe sin miedo... y ya no las quiera soltar. Ideal para cerrar cuando el cliente duda por precio. Pregúntale qué le gusta: ¿novelas y series, conciertos o cantar en familia? Y ofrécele la que le va.</p>
+      <p style="font-size:13.5px;color:#3d5a63;margin:-4px 0 16px;">Dos apps, mismo truco: <strong>50% de descuento sus primeros 3 meses</strong> para que el cliente las pruebe sin miedo... y ya no las quiera soltar. Ideal para cerrar cuando el cliente duda por precio. Pregúntale qué le gusta y ofrécele la que le va.</p>
 
       <div class="promo-grid">
         <div class="promo-card" id="hotgo">
@@ -7322,32 +7529,16 @@
           <span class="model-code">HOTGO 50% POR 3 MESES</span>
         </div>
 
-        <div class="promo-card" id="stingray-qello">
-          <h3>🎸 Stingray Qello</h3>
-          <p class="price-tag">50% x 2 meses</p>
+        <div class="promo-card" id="koiplay">
+          <h3>🌸 KOIPLAY</h3>
+          <p class="price-tag">50% x 3 meses</p>
           <ul>
-            <li>El cliente recibe <strong>50% de descuento</strong> el primer y segundo mes.</li>
-            <li>A partir del 3er mes, paga el precio vigente.</li>
+            <li>El cliente paga <strong>50% de descuento</strong> el primer, segundo y tercer mes.</li>
+            <li>A partir del 4to mes, paga el precio vigente.</li>
             <li>Disponible solo en planes Totalplay TV + Internet.</li>
             <li>Se contrata desde Telemarketing, App de Ventas, MC, STB y Dashboard Web.</li>
           </ul>
-          <div class="mod-tip">💡 <strong>¿Qué es?</strong> Qello es la app de conciertos en vivo y documentales musicales: el cliente ve a sus artistas favoritos como si estuviera en primera fila, desde el sillón de su casa.</div>
-          <div class="conoce-fila" style="margin:0 0 10px;"><a class="conoce-link" data-app="qello"></a></div>
-          <span class="model-code">STINGRAY QELLO 50% POR 2 MESES</span>
-        </div>
-
-        <div class="promo-card" id="stingray-karaoke">
-          <h3>🎤 Stingray Karaoke</h3>
-          <p class="price-tag">50% x 2 meses</p>
-          <ul>
-            <li>El cliente recibe <strong>50% de descuento</strong> el primer y segundo mes.</li>
-            <li>A partir del 3er mes, paga el precio vigente.</li>
-            <li>Disponible solo en planes Totalplay TV + Internet.</li>
-            <li>Se contrata desde Telemarketing, App de Ventas, MC, STB y Dashboard Web.</li>
-          </ul>
-          <div class="mod-tip">💡 <strong>¿Qué es?</strong> Karaoke convierte la sala en un antro propio: catálogo enorme de canciones con letra en pantalla, para las reuniones familiares o con amigos.</div>
-          <div class="conoce-fila" style="margin:0 0 10px;"><a class="conoce-link" data-app="karaoke"></a></div>
-          <span class="model-code">STINGRAY KARAOKE 50% POR 2 MESES</span>
+          <span class="model-code">KOIPLAY POR 3 MESES</span>
         </div>
       </div>
     </div>
@@ -7721,7 +7912,9 @@
   </div>
 
   <footer>
-    <div class="tag">#VamosPorLaVenta ☀️</div>
+    <img class="nv-footer-mascota" src="navidad-mascota-caja.webp" alt="" loading="lazy">
+    <div class="tag">#VamosPorLaVenta 🎄</div>
+    <div class="nv-felices">¡Felices fiestas y a cerrar el año con todo!</div>
     <div class="fine">Material de uso interno · Dirigido a Telemarketing, Autoempresarios, Cambaceo, Desarrollo, Cadenas y Punto de Venta.<br>Ante cualquier duda, acude con tu jefe inmediato.</div>
     <div class="firma">Designed by Lone Wolf | lone.wolf.verified@gmail.com</div>
     <div class="version" id="selloVersion"></div>
@@ -9856,7 +10049,7 @@ function c3Verificar(btn){
 
 // Combo Especial 3 Apps: abre WhatsApp con el mensaje listo para el cliente.
 function c3Compartir(){
-  const msg = '¡Hola! 👋 Este mes en Totalplay tengo para ti el Combo Especial 3 Apps: ' +
+  const msg = '¡Hola! 🎄 Esta Navidad en Totalplay tengo para ti el Combo Especial 3 Apps: ' +
     'Disney+ Estándar con anuncios + Apple TV + Amazon Prime por solo $209 al mes 🍿\n\n' +
     'Por separado pagarías $447 al mes: te ahorras $238 cada mes, ¡casi 53%!\n\n' +
     'Aplica en planes de 100 a 10,000 megas, para clientes nuevos y actuales. ' +
@@ -9987,13 +10180,13 @@ const MODELADO = {
     nota:'Este plan <strong>no lleva promociones de Más Apps</strong>: no modeles Apple TV ni Universal+. Su precio es <strong>$640 al mes</strong>, como en Planes y Megas.'
   },
   '350-tv': {
-    titulo:'Planes 350 megas con TV', img:'mod-350-vsb.jpg',
+    titulo:'Planes 350 megas con Nuevo Totalplay TV', img:'mod-350-vsb.jpg',
     apps:['Netflix Estándar con anuncios','Apple TV','Universal+ con anuncios'],
     paso1:'Después de seleccionar la velocidad y elegir el plan <strong>con TV</strong>, suma <strong>Netflix Estándar con anuncios</strong>.',
     paso2:'Confirma que hayas modelado el plan con <strong>Netflix Estándar con anuncios</strong>.',
-    codigos:[['MÁS APPS - APPLE TV INCLUIDO'],['MÁS APPS - NETFLIX INCLUIDO'],['MÁS APPS - UNIVERSAL+ INCLUIDO','con TV queda por 5 meses'],['PRECIO ESPECIAL']],
+    codigos:[['MÁS APPS - APPLE TV INCLUIDO'],['MÁS APPS - NETFLIX INCLUIDO'],['MÁS APPS - UNIVERSAL+ INCLUIDO','con TV queda por 5 meses'],['NUEVO TOTALPLAY TV INCLUIDO','va como TV principal en lugar de la caja 4K'],['PRECIO ESPECIAL']],
     auto:'Al modelar las promociones de Apple TV y Universal+, los adicionales se modelan en automático.',
-    nota:'El 350 megas ya <strong>no trae el Nuevo Totalplay TV incluido</strong>. Si tu cliente lo quiere como TV principal, ofrécele <strong>Nuevo Totalplay TV por $50</strong>, <strong>Tu Experiencia al 100</strong> o el <strong>Kit VSB + Totalplay Surround</strong> del Consecutivo de Promociones.'
+    nota:'En diciembre el 350 megas con TV <strong>vuelve a traer el Nuevo Totalplay TV incluido</strong> como TV principal ($799 al mes): no olvides palomear <strong>NUEVO TOTALPLAY TV INCLUIDO</strong> en Descuentos Especiales, aunque la infografía no la menciona.'
   },
   '350-sintv': {
     titulo:'Planes 350 megas sin TV', img:'mod-350-sintv.jpg',
@@ -10024,7 +10217,7 @@ const MODELADO = {
     apps:['Netflix Estándar con anuncios','Apple TV','Disney+ Estándar con anuncios','Universal+ con anuncios','HBO Max Básico con anuncios'],
     paso1:'Después de seleccionar la velocidad, selecciona <strong>Nuevo Totalplay TV</strong> y suma <strong>Netflix Estándar con anuncios</strong>, <strong>Disney+ Estándar con anuncios</strong> y <strong>HBO Max Básico con anuncios</strong>.',
     paso2:'Confirma que hayas modelado el plan con <strong>Netflix Estándar con anuncios</strong>, <strong>Disney+ Estándar con anuncios</strong> y <strong>HBO Max Básico con anuncios</strong>.',
-    codigos:[['MÁS APPS - APPLE TV INCLUIDO'],['MÁS APPS - NETFLIX INCLUIDO'],['MÁS APPS - UNIVERSAL+ INCLUIDO'],['MÁS APPS - DISNEY+ INCLUIDO'],['MÁS APPS - MAX BÁSICO INCLUIDO'],['NUEVO TOTALPLAY TV INCLUIDO'],['SPEAKERS INCLUIDO'],['PRECIO ESPECIAL']],
+    codigos:[['MÁS APPS - APPLE TV INCLUIDO'],['MÁS APPS - NETFLIX INCLUIDO'],['MÁS APPS - UNIVERSAL+ INCLUIDO'],['MÁS APPS - DISNEY+ INCLUIDO'],['MÁS APPS - MAX BÁSICO INCLUIDO'],['NUEVO TOTALPLAY TV INCLUIDO'],['SPEAKERS INCLUIDO'],['PRECIO ESPECIAL','solo en 5,000 y 10,000 megas; en 1,000 ya no es necesario']],
     auto:'Al modelar las promociones de Apple TV y Universal+, los adicionales se modelan en automático.'
   },
   '1000-sintv': {
@@ -10032,7 +10225,7 @@ const MODELADO = {
     apps:['Netflix Estándar con anuncios','Apple TV','Universal+ con anuncios','HBO Max Básico con anuncios'],
     paso1:'Después de seleccionar la velocidad, selecciona la opción <strong>"Sin TV"</strong> y suma <strong>Netflix Estándar con anuncios</strong> y <strong>HBO Max Básico con anuncios</strong>.',
     paso2:'Confirma que hayas modelado el plan con <strong>Netflix Estándar con anuncios</strong> y <strong>HBO Max Básico con anuncios</strong>.',
-    codigos:[['MÁS APPS - APPLE TV INCLUIDO'],['MÁS APPS - NETFLIX INCLUIDO'],['MÁS APPS - UNIVERSAL+ INCLUIDO'],['MÁS APPS - MAX BÁSICO INCLUIDO'],['PRECIO ESPECIAL']],
+    codigos:[['MÁS APPS - APPLE TV INCLUIDO'],['MÁS APPS - NETFLIX INCLUIDO'],['MÁS APPS - UNIVERSAL+ INCLUIDO'],['MÁS APPS - MAX BÁSICO INCLUIDO'],['PRECIO ESPECIAL','solo en 5,000 y 10,000 megas; en 1,000 ya no es necesario']],
     auto:'Al modelar las promociones de Apple TV y Universal+, los adicionales se modelan en automático.'
   }
 };
@@ -10564,15 +10757,15 @@ const SECCIONES = [
   { id:'upsell-seccion',          nav:'navUpsell',            nombre:'Upsell · Cambio de plan',      inicio:'2026-11-19', fin:null,
     navExtra:'navUpsellSub' },
   { id:'foxone-seccion',          nav:'navFoxOne',            nombre:'FOX ONE · Todo el deporte',    inicio:'2026-10-27', fin:null },
-  { id:'combo3-seccion',          nav:'navCombo3',            nombre:'Combo Especial 3 Apps',        inicio:'2026-11-01', fin:'2026-11-30' },
+  { id:'combo3-seccion',          nav:'navCombo3',            nombre:'Combo Especial 3 Apps',        inicio:'2026-12-01', fin:'2026-12-31' },
   { id:'beisbol-seccion',         nav:'navBeisbol',           nombre:'1Baseball Network sin costo',  fin:'2026-11-15' },
   { id:'dazn-seccion',            nav:'navDazn',              nombre:'NFL Game Pass en DAZN',        inicio:'2026-09-08', fin:null },
   { id:'paramount-seccion',       nav:'navParamount',         nombre:'UFC y ZUFFA por Paramount+',   inicio:'2026-10-01', fin:'2026-10-31' },
   { id:'tips-seccion',            nav:null,                   nombre:'Vende más TIPs',              fin:null },
-  { id:'superbundles-seccion',    nav:'navSuperBundles',      nombre:'Vende planes con TV',         inicio:'2026-11-02', fin:'2026-11-30' },
-  { id:'tips-ahorra-seccion',     nav:'navTipsAhorra',        nombre:'Ahorra más con TV',           inicio:'2026-11-02', fin:'2026-11-30' },
-  { id:'tips-comparativo-seccion',nav:'navTipsComparativo',   nombre:'150 vs 350 megas',            inicio:'2026-11-02', fin:'2026-11-30' },
-  { id:'tips-apps-seccion',       nav:'navTipsApps',          nombre:'Destacados de tus apps',       inicio:'2026-11-02', fin:'2026-11-30' },
+  { id:'superbundles-seccion',    nav:'navSuperBundles',      nombre:'Vende planes con TV',         inicio:'2026-11-02', fin:'2026-12-31' },
+  { id:'tips-ahorra-seccion',     nav:'navTipsAhorra',        nombre:'Ahorra más con TV',           inicio:'2026-11-02', fin:'2026-12-31' },
+  { id:'tips-comparativo-seccion',nav:'navTipsComparativo',   nombre:'150 vs 350 megas',            inicio:'2026-11-02', fin:'2026-12-31' },
+  { id:'tips-apps-seccion',       nav:'navTipsApps',          nombre:'Destacados de tus apps',       inicio:'2026-11-02', fin:'2026-12-31' },
   { id:'streaming-anuncios-seccion', nav:'navStreamingAds',   nombre:'Streaming con anuncios',       fin:null,
     navExtra:'navStreamingAdsSub' },
   { id:'blacknut-seccion',    nav:'navBlacknut',          nombre:'Blacknut',                    fin:'2026-09-30',
@@ -10584,8 +10777,8 @@ const SECCIONES = [
   { id:'vsb-seccion',         nav:'navVsb',               nombre:'Totalplay VSB',               inicio:'2026-09-29', fin:'2026-10-15' },
   { id:'crecelo-seccion',     nav:'navCrecelo',           nombre:'Crécelo Simétrico',           fin:null },
   { id:'alexa-seccion',       nav:'navAlexa',             nombre:'Actualización VSB (Alexa)',   fin:null },
-  { id:'manteleta-seccion',   nav:'navManteleta',         nombre:'Manteleta · Oferta Base',     inicio:'2026-11-02', fin:'2026-11-30' },
-  { id:'consecutivo',         nav:'navConsecutivo',       nombre:'Consecutivo de Promociones',  inicio:'2026-11-01', fin:'2026-11-30',
+  { id:'manteleta-seccion',   nav:'navManteleta',         nombre:'Manteleta · Oferta Base',     inicio:'2026-11-02', fin:'2026-12-31' },
+  { id:'consecutivo',         nav:'navConsecutivo',       nombre:'Consecutivo de Promociones',  inicio:'2026-12-01', fin:'2026-12-31',
     navExtra:'navConsecutivoSub' },
   { id:'test-prospectos-seccion', nav:'navTestProspectos', nombre:'Test Prospectos',            fin:null },
   { id:'glosario',            nav:'navGlosario',          nombre:'Glosario',                    fin:null },
@@ -10601,6 +10794,9 @@ const SECCIONES = [
 // ignoran solos y se pueden borrar de esta lista sin problema.
 const DIAS_AVISOS = 30;
 const AVISOS = [
+  { id:'2026-12-01-navidad',fecha:'1 de diciembre 2026', texto:'🎄 ¡En estas fiestas, multiplica tus ventas! La carpeta se vistió de Navidad y Planes y Megas ya trae la oferta de diciembre, vigente al 31: el 350 megas con TV vuelve a traer el Nuevo Totalplay TV incluido ($799), en 1,000 megas ya no se modela el Precio Especial (sigue en 250, 350, 5,000 y 10,000) y el Descuento Especial por 5 meses ahora solo aplica en 150 y 250 megas ($60). El modelador ya lo considera.' },
+  { id:'2026-12-01-consecutivo',fecha:'1 de diciembre 2026', texto:'Consecutivo de Promociones de diciembre (1 al 31): el Nuevo Totalplay TV Incluido ahora es desde 350 megas, el Nuevo Totalplay TV por $50 queda solo en 250 megas y se agregan precios Frontera (TV adicional $186, TV por $50 a $47 y Kit VSB + Surround $232). Sale "Tu Experiencia al 100". En Promociones de Contenido siguen HOT GO y entra KOIPLAY, ambos con 50% por 3 meses; salen Stingray Qello y Karaoke.' },
+  { id:'2026-12-01-combo3',fecha:'1 de diciembre 2026', texto:'🎁 El Combo Especial 3 Apps sigue en diciembre: Disney+, Apple TV y Amazon Prime por $209 al mes, vigente al 31 de diciembre. Ahora con Todo vale (Hulu en Disney+), Ser Heumann (Apple TV) y la nueva temporada de The Rings of Power (Amazon Prime). Además, la Manteleta y los Vende más TIPs siguen vigentes al 31 de diciembre.' },
   { id:'2026-11-19-upsell',fecha:'19 de noviembre 2026', texto:'¡Nueva sección Upsell · Cambio de plan! Todo el Manual de Upsell de Sales Cloud paso a paso y con sus capturas: cómo agregar adicionales, cómo hacer un cambio de plan, la ficha del cliente, el semáforo (adeudo y micronegocio), una escalera para saber a qué plan puede subir tu cliente, la calculadora de la regla del pago y un reto de 7 situaciones para ponerte a prueba.' },
   { id:'2026-11-20-kdramas',fecha:'20 de noviembre 2026', texto:'¡Disney+ ahora tiene K-Dramas! Hulu ya está en Disney+ con La emperatriz divorciada, Entre pasos, Temporada de Amor, La mentira perfecta y La corona perfecta. Lo encuentras en "Destacados de tus apps" y en Streaming con anuncios, con un speech listo para platicarle a tu cliente que Disney+ Estándar con anuncios va incluido sin costo en planes de 500 a 10,000 megas con TV.' },
   { id:'2026-11-05-comisiones',fecha:'5 de noviembre 2026', texto:'Se actualizaron las Comisiones de Cambaceo y Punto de Venta y las de Venta Técnico con las tablas de noviembre, vigentes al 31 de enero de 2027. Relámpago ahora es de 1,000 megas ($1,200 con TV y $1,000 sin TV en oferta base), cambian precios y comisiones de los planes con Amazon, Netflix y bundles con speakers, y en adicionales entran Fox One, NFL Game Pass en DAZN, Koiplay y el Combo Especial 3 Apps. Ojo: Apple TV y Universal+ con meses incluidos en 150 y 250 megas no se comisionan.' },
@@ -10645,19 +10841,16 @@ const NUEVOS = [
   { navId:'navModelado',     tituloId:'md-titulo',  fecha:'2026-10-01' },
   { navId:'navParamount',    tituloId:'pm-titulo',  fecha:'2026-10-01' },
   { navId:'navDazn',         tituloId:'dz-titulo',  fecha:'2026-10-01' },
-  { navId:'navCombo3',       tituloId:'c3-titulo',  fecha:'2026-10-01' },
+  { navId:'navCombo3',       tituloId:'c3-titulo',  fecha:'2026-12-01' },
   { navId:'navVsb',          tituloId:'vsb-intro-texto', fecha:'2026-09-29' },
-  { navId:'navConsecutivo',  tituloId:null,       fecha:'2026-11-03' },
-  { navId:'navTv50',         tituloId:'tv50Titulo', fecha:'2026-11-03' },
-  { navId:'navKitVsb',       tituloId:'kitVsbTitulo', fecha:'2026-11-03' },
-  { navId:'navIssfam',       tituloId:'issfamTitulo', fecha:'2026-11-03' },
-  { navId:'navTvIncluido',   tituloId:'tvIncluidoTitulo', fecha:'2026-11-03' },
+  { navId:'navConsecutivo',  tituloId:null,       fecha:'2026-12-01' },
+  { navId:'navTvIncluido',   tituloId:'tvIncluidoTitulo', fecha:'2026-12-01' },
+  { navId:'navPlanes',       tituloId:'planes-titulo', fecha:'2026-12-01' },
   { navId:'navStreamingAds', tituloId:'sa-titulo',  fecha:'2026-08-13' },
   { navId:'navTipsApps',     tituloId:'da-titulo',  fecha:'2026-10-09' },
   { navId:'navBnJuegos',     tituloId:'bn-juegos',  fecha:'2026-08-14' },
   { navId:'navManteleta',    tituloId:'manteleta-titulo', fecha:'2026-11-03' },
   { navId:null,              tituloId:'vsb-promo350-titulo', fecha:'2026-08-21' },
-  { navId:'navPlanes',       tituloId:'planes-titulo', fecha:'2026-09-29' },
   { navId:null,              tituloId:'plan350-titulo', fecha:'2026-08-21' },
   { navId:'navTestProspectos', tituloId:'tpz-titulo', fecha:'2026-08-23' }
 ];
