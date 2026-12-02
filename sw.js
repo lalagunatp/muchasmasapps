@@ -6,7 +6,7 @@
    número de CACHE (v2 → v3 → v4…). Ese cambio es lo que hace que los
    celulares que ya lo tienen instalado reciban la versión nueva. */
 
-const CACHE = 'tp-fuerzaventas-v62';
+const CACHE = 'tp-fuerzaventas-v63';
 
 const ARCHIVOS = [
   './',
@@ -18,16 +18,6 @@ const ARCHIVOS = [
   './manteleta-2-prev.jpg',
   './manteleta-1.jpg',
   './manteleta-2.jpg',
-  './bn_hero.jpg',
-  './bn_juegos.jpg',
-  './bn_paso1.jpg',
-  './bn_paso2.jpg',
-  './bn_paso3.jpg',
-  './bn_paso4.jpg',
-  './bn_paso5.jpg',
-  './bn_paso6.jpg',
-  './bn_paso7.jpg',
-  './bn_flyer.jpg',
   './mod-150-250.jpg',
   './mod-350-vsb.jpg',
   './mod-350-sintv.jpg',
