@@ -2842,6 +2842,40 @@
     .c3-fila.combo b{font-size:20px;}
   }
 
+  /* ── KOIPLAY · UNAS FIESTAS IN-KOI-PARABLES (usa la base .c3-*) ── */
+  .kp-block{--c3-lima:#9BE15D;--c3-rosa:#E3262F;}
+  .kp-hero{
+    position:relative;margin:6px auto 0;max-width:480px;text-align:center;
+    border:2px solid #9BE15D;border-radius:22px;padding:22px 16px 0;
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0));
+  }
+  .kp-titulo{font-family:'Baloo 2',sans-serif;font-weight:800;line-height:1.02;margin:0 0 14px;}
+  .kp-titulo span{display:block;color:#FF3B5C;font-size:30px;text-shadow:0 2px 0 #7a0a22;}
+  .kp-titulo b{display:block;color:#fff;font-size:26px;letter-spacing:1px;}
+  .kp-logo{display:block;width:78%;max-width:330px;height:auto;margin:0 auto;}
+  .kp-liston{
+    position:relative;margin:16px -26px 0;padding:12px 10px 14px;
+    background:linear-gradient(90deg,#9e0f1c,#E3262F 20%,#E3262F 80%,#9e0f1c);
+    color:#fff;font-family:'Archivo Black',sans-serif;font-size:28px;line-height:1;
+    transform:rotate(-3deg);box-shadow:0 8px 18px rgba(0,0,0,.35);border-radius:6px;
+  }
+  .kp-liston small{display:block;font-family:'Nunito Sans',sans-serif;font-weight:800;font-size:13px;margin-top:6px;}
+  .kp-mascota{display:block;width:120px;height:auto;margin:8px auto -4px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));}
+  .kp-posters{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+  .kp-posters figure{margin:0;}
+  .kp-posters img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,.35);}
+  .kp-posters figcaption{font-size:12px;font-weight:800;margin-top:5px;text-align:center;}
+  .kp-modela{display:flex;align-items:center;gap:10px;margin-top:10px;background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px;}
+  .kp-modela img{width:56px;height:auto;flex:none;}
+  .kp-modela span{display:block;font-size:12px;font-weight:700;color:#5b5370;}
+  .kp-modela code{display:inline-block;margin-top:3px;background:linear-gradient(90deg,#9BE15D,#e9f7a8);color:#1d2b05;font-family:inherit;font-weight:800;font-size:13.5px;padding:6px 12px;border-radius:999px;}
+  @media (max-width:420px){
+    .kp-titulo span{font-size:25px;}
+    .kp-titulo b{font-size:21px;}
+    .kp-liston{font-size:23px;margin:14px -22px 0;}
+    .kp-posters{gap:7px;}
+  }
+
   /* ── MODELADOR DE PLANES (Más Apps) ── */
   .md-block{background:#fff;border-radius:22px;padding:20px 18px;margin-top:18px;border:2px solid #B9DA2E;
     box-shadow:0 8px 22px rgba(120,150,20,.12);}
@@ -3061,6 +3095,41 @@
   .dz-canal p{margin:0;font-size:13px;line-height:1.5;}
   .dz-reglas{margin:0;padding-left:18px;font-size:13px;line-height:1.55;color:#ddd;}
   .dz-reglas li{margin-bottom:4px;}
+
+  /* Promo navideña: primer mes sin costo (Cascabeles, yardas y grandes ventas) */
+  .dz-promo{
+    position:relative;margin:18px auto 0;max-width:540px;text-align:center;
+    background:linear-gradient(165deg,#3B0F8C 0%,#5B1FB0 55%,#2A0A66 100%);
+    border:2px solid #9BE15D;border-radius:22px;padding:16px 14px 14px;overflow:hidden;
+  }
+  .dz-promo .dz-promo-tit{font-family:'Baloo 2',sans-serif;font-weight:800;line-height:1.02;margin:0 0 10px;}
+  .dz-promo .dz-promo-tit span{display:block;color:#FF3B5C;font-size:25px;text-shadow:0 2px 0 #7a0a22;}
+  .dz-promo .dz-promo-tit b{display:block;color:#fff;font-size:22px;}
+  .dz-promo-logo{display:block;width:86%;max-width:360px;height:auto;margin:4px auto 0;}
+  .dz-promo-liston{
+    margin:14px -24px 0;padding:11px 10px 12px;transform:rotate(-2.5deg);
+    background:linear-gradient(90deg,#9e0f1c,#E3262F 20%,#E3262F 80%,#9e0f1c);border-radius:6px;
+    font-family:'Archivo Black',sans-serif;font-size:27px;line-height:1;color:#C8F56A;
+    box-shadow:0 8px 18px rgba(0,0,0,.35);
+  }
+  .dz-promo-liston small{display:block;font-family:'Nunito Sans',sans-serif;font-weight:800;font-size:12.5px;color:#fff;margin-top:6px;}
+  .dz-promo-fila{display:flex;align-items:flex-end;gap:10px;margin-top:14px;text-align:left;}
+  .dz-promo-fila img{width:110px;height:auto;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4));}
+  .dz-promo-fila ul{margin:0;padding-left:18px;font-size:13px;line-height:1.5;}
+  .dz-promo-fila li{margin-bottom:3px;}
+  .dz-promo-fila strong{color:#C8F56A;}
+  .dz-promo-meses{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+  .dz-promo-meses div{border-radius:14px;padding:9px 8px;font-size:12px;font-weight:700;line-height:1.3;}
+  .dz-promo-meses b{display:block;font-family:'Space Grotesk',sans-serif;font-size:19px;margin-top:2px;}
+  .dz-promo-meses .m1{background:#C8F56A;color:#1d2b05;}
+  .dz-promo-meses .m2{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);}
+  .dz-promo-modela{margin-top:12px;font-size:12px;font-weight:700;}
+  .dz-promo-modela code{display:inline-block;margin-top:4px;background:linear-gradient(90deg,#9BE15D,#e9f7a8);color:#1d2b05;font-family:inherit;font-weight:800;font-size:13.5px;padding:6px 14px;border-radius:999px;}
+  .dz-promo-vig{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;opacity:.85;}
+  @media (max-width:420px){
+    .dz-promo-liston{font-size:22px;}
+    .dz-promo-fila img{width:88px;}
+  }
   .dz-reglas strong{color:#fff;}
 
   .dz-speech{background:#141414;border-left:6px solid var(--dz-am);border-radius:14px;padding:14px;font-size:14px;line-height:1.55;}
@@ -4718,6 +4787,7 @@
   <a href="#foxone-seccion" id="navFoxOne" onclick="closeNav()"><span class="nav-icon">⚽</span>FOX ONE · $145 al mes</a>
   <a href="#combo3-seccion" id="navCombo3" onclick="closeNav()"><span class="nav-icon">🎁</span>Combo 3 Apps · $209</a>
   <a href="#beisbol-seccion" id="navBeisbol" onclick="closeNav()"><span class="nav-icon">⚾</span>1Baseball Network · Sin costo</a>
+  <a href="#koiplay-seccion" id="navKoiplay" onclick="closeNav()"><span class="nav-icon">🎣</span>KOIPLAY · 50% por 3 meses</a>
   <a href="#dazn-seccion" id="navDazn" onclick="closeNav()"><span class="nav-icon">🏈</span>NFL Game Pass en DAZN</a>
   <a href="#paramount-seccion" id="navParamount" onclick="closeNav()"><span class="nav-icon">🥊</span>UFC y ZUFFA · Paramount+ $119</a>
   <button type="button" class="nav-parent" id="navTips" onclick="toggleSubmenu(this)">
@@ -5387,6 +5457,89 @@
     </div>
   </section>
 
+  <section class="block" id="koiplay-seccion" style="padding:14px 16px 10px;">
+    <div class="c3-block kp-block">
+      <div class="c3-top" id="kp-titulo">
+        <span class="c3-tag">🎄 Promo navideña</span>
+        <span class="c3-tag" style="background:#fff;color:#2B1470;">Anime en Totalplay</span>
+      </div>
+      <div class="kp-hero">
+        <p class="kp-titulo"><span>Unas fiestas</span><b>in-koi-parables</b></p>
+        <img class="kp-logo" src="koiplay-logo.webp" alt="KOIPLAY">
+        <div class="kp-liston">50% POR 3 MESES<small>Luego, $69 al mes</small></div>
+        <img class="kp-mascota" src="koiplay-mascota.webp" alt="Mascota de KOIPLAY: un pez koi con gorro navideño y palomitas">
+      </div>
+      <p class="c3-lema"><strong>¡Totalplayer!</strong> ¿Listo para que tu cliente se <strong>ANIME</strong> en estas fiestas? Súmale KOIPLAY con la mitad de precio sus primeros 3 meses. 🍿</p>
+      <div class="c3-chips">
+        <span data-vigencia-texto>Vigente del 1 al 31 de diciembre de 2026.</span>
+        <span>🇲🇽 Nacional</span>
+        <span>👥 Clientes nuevos y actuales</span>
+        <span>📶 Planes de 100 a 10,000 megas</span>
+        <span>📺 Solo Totalplay TV + Internet</span>
+      </div>
+
+      <div class="c3-sub">💡 Haz la cuenta con tu cliente</div>
+      <div class="c3-ahorro">
+        <div class="c3-fila"><span>Precio regular de KOIPLAY</span><b>$69 al mes</b></div>
+        <div class="c3-fila combo"><span><strong>Meses 1, 2 y 3 (50%)</strong></span><b>$34.50</b></div>
+        <div class="c3-fila"><span>Del 4° mes en adelante</span><b>$69 al mes</b></div>
+        <div class="c3-ahorra">¡Se ahorra $103.50 en sus primeros 3 meses!<small>Tiempo de sobra para que se enganche con sus series favoritas.</small></div>
+      </div>
+
+      <div class="c3-sub">🎌 Ánimes destacados</div>
+      <div class="kp-posters">
+        <figure><img class="zoomable" src="koiplay-ippo.jpg" data-titulo="Hajime no Ippo · KOIPLAY" alt="Hajime no Ippo: The Fighting!, ya disponible en KOIPLAY" loading="lazy"><figcaption>Hajime no Ippo</figcaption></figure>
+        <figure><img class="zoomable" src="koiplay-sakura.jpg" data-titulo="Sakura Card Captor · KOIPLAY" alt="Cardcaptor Sakura, ya disponible en KOIPLAY" loading="lazy"><figcaption>Sakura Card Captor</figcaption></figure>
+        <figure><img class="zoomable" src="koiplay-ranma.jpg" data-titulo="Ranma ½ · KOIPLAY" alt="Ranma ½, ya disponible en KOIPLAY" loading="lazy"><figcaption>Ranma ½</figcaption></figure>
+        <figure><img class="zoomable" src="koiplay-beyblade.jpg" data-titulo="Beyblade X · KOIPLAY" alt="Beyblade X, ya disponible en KOIPLAY" loading="lazy"><figcaption>Beyblade X</figcaption></figure>
+      </div>
+
+      <div class="c3-sub">📋 Reglas de negocio</div>
+      <div class="c3-reglas">
+        <div class="c3-regla">
+          <h5>✅ Aplica</h5>
+          <ul>
+            <li>Clientes <strong>nuevos y actuales</strong>.</li>
+            <li>Planes de <strong>100 a 10,000 megas Totalplay TV + Internet</strong> al agregar el adicional de KOIPLAY.</li>
+            <li>50% de descuento los <strong>primeros 3 meses</strong>; al cuarto mes factura el precio vigente.</li>
+            <li>En oferta base, con Netflix (Estándar con anuncios, Estándar y Premium), Amazon, HBO Max Básico con anuncios, Disney+ Estándar con anuncios, Apple TV y NFL Game Pass en DAZN.</li>
+          </ul>
+        </div>
+        <div class="c3-regla">
+          <h5>🤝 Sí convive con</h5>
+          <ul>
+            <li>Promociones de Más Apps.</li>
+            <li>Otros adicionales de contenido y adicionales instalables.</li>
+            <li>Descuento por portabilidad.</li>
+            <li>Precio Especial y Descuento Especial por 5 meses.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="kp-modela">
+        <img src="koiplay-mascota.webp" alt="" loading="lazy">
+        <div><span>Modela como:</span><code>KOIPLAY 50% AL MES POR 3 MESES</code></div>
+      </div>
+      <div class="c3-ojo">⚠️ <strong>Avísale a tu cliente:</strong> el descuento dura 3 meses. Desde el 4° mes KOIPLAY se cobra a su precio vigente ($69 al mes). En planes de solo Internet esta promoción no aplica.</div>
+
+      <div class="c3-sub">🎯 Así lo ofreces en 3 pasos</div>
+      <div class="c3-speech">
+        <div class="c3-paso"><b>Pregunta</b><q>¿En tu casa a alguien le gusta el anime? ¿Te acuerdas de Ranma ½ o de Sakura Card Captor?</q> La nostalgia vende: a los papás les encanta y a los niños también.</div>
+        <div class="c3-paso"><b>Antójalo</b><q>Con KOIPLAY tienes anime para toda la familia: Hajime no Ippo, Sakura, Ranma ½ y Beyblade X.</q> Enséñale los pósters de los ánimes destacados.</div>
+        <div class="c3-paso"><b>Cierra</b><q>Esta Navidad te lo dejo a mitad de precio tus primeros 3 meses, solo $34.50 al mes. ¿Te lo agrego?</q> Si ya es cliente con TV, también le aplica.</div>
+      </div>
+
+      <div class="c3-cta">
+        <h4>¡Que tus ventas se ANIMEN esta Navidad! 🎣</h4>
+        <p>Ofrécelo en cada plan con TV, en cada visita y en cada llamada. Tienes hasta el <span data-vigencia-fin="corta">31 de diciembre</span>.</p>
+        <div class="c3-cta-btns">
+          <a href="#" class="gl-btn wa" onclick="return kpCompartir()">📲 Mándale la promo por WhatsApp</a>
+          <a href="#planes" class="gl-btn ver">📶 Ver Planes y Megas</a>
+        </div>
+      </div>
+      <p class="c3-nota">Comunicado Residencial Nacional "Unas fiestas in-koi-parables" · <span data-vigencia-rango>Del 1 al 31 de diciembre de 2026</span> · Material de uso interno.</p>
+    </div>
+  </section>
+
   <section class="block" id="beisbol-seccion" style="padding:14px 16px 10px;">
     <div class="hr-block">
       <img class="hr-hero" src="hr-hero.jpg" alt="Un home run para tus ventas · Oferta Residencial">
@@ -5490,6 +5643,27 @@
         <p class="dz-lema"><strong>NFL Game Pass sólo por DAZN</strong> ya llegó a Totalplay. Es tu nueva jugada para conquistar a los fans del fútbol americano: súmalo a tu oferta, lanza el pase perfecto y lleva cada venta directo a la zona de anotación. 🏈</p>
         <div class="conoce-fila" style="margin:0 0 12px;"><a class="conoce-link" data-app="dazn"></a></div>
 
+        <div class="dz-promo" id="dazn-promo-dic">
+          <p class="dz-promo-tit"><span>Cascabeles, yardas</span><b>y grandes ventas</b></p>
+          <p style="margin:0;font-size:13.5px;font-weight:700;">Totalplayer: en esta temporada anota un touchdown en tus ventas 🎄🏈</p>
+          <img class="dz-promo-logo" src="dazn-logo.webp" alt="NFL Game Pass | DAZN">
+          <div class="dz-promo-liston">1ER MES SIN COSTO<small>Luego, $100 adicionales al costo del plan</small></div>
+          <div class="dz-promo-meses">
+            <div class="m1">Mes 1<b>$0</b>se descuentan $100 en la instalación</div>
+            <div class="m2">Del mes 2 en adelante<b>+$100</b>al costo de su plan</div>
+          </div>
+          <div class="dz-promo-fila">
+            <img src="dazn-mascota.webp" alt="Mascota de Totalplay con gorro navideño y un balón de fútbol americano" loading="lazy">
+            <ul>
+              <li>Para <strong>clientes nuevos</strong>.</li>
+              <li>Planes de <strong>100 a 10,000 megas</strong>, TV + Internet y solo Internet, con NFL Game Pass en DAZN.</li>
+              <li>Con oferta base o con los Bundles de Netflix, Amazon, Disney+, HBO Max, Apple TV y Universal+.</li>
+            </ul>
+          </div>
+          <div class="dz-promo-modela">Modela como:<br><code>DAZN PRIMER MES SIN COSTO</code></div>
+          <span class="dz-promo-vig" data-vigencia-texto>Vigente del 1 de diciembre de 2026 al 4 de enero de 2027.</span>
+        </div>
+
         <div class="dz-precio">
           <div class="dz-mas">+$100 <small>al mes</small></div>
           <p>adicionales al precio de su plan, y tu cliente disfruta NFL Game Pass en DAZN.</p>
@@ -5507,16 +5681,18 @@
         </div>
         <table class="dz-tabla activo" id="dzTablaTv">
           <tr><th style="text-align:left;">Plan</th><th style="text-align:left;">Equipos</th><th style="text-align:right;">Pronto pago</th></tr>
+          <tr><td>100<small>megas simétricos</small></td><td class="eq">Totalplay TV</td><td class="pp">$690</td></tr>
           <tr><td>150<small>megas simétricos</small></td><td class="eq">Totalplay TV</td><td class="pp">$699</td></tr>
           <tr><td>250<small>megas simétricos</small></td><td class="eq">Totalplay TV</td><td class="pp">$799</td></tr>
           <tr><td>350<small>megas simétricos</small></td><td class="eq">Nuevo Totalplay TV</td><td class="pp">$899</td></tr>
-          <tr><td>500<small>megas simétricos</small></td><td class="eq">Nuevo Totalplay TV<br>Totalplay Surround</td><td class="pp">$1,099</td></tr>
-          <tr><td>1,000<small>megas simétricos</small></td><td class="eq">Nuevo Totalplay TV<br>Totalplay Surround</td><td class="pp">$1,300</td></tr>
-          <tr><td>5,000<small>megas simétricos</small></td><td class="eq">Nuevo Totalplay TV<br>Totalplay Surround<br>TP Link 7</td><td class="pp">$2,599</td></tr>
-          <tr><td>10,000<small>megas simétricos</small></td><td class="eq">Nuevo Totalplay TV<br>Totalplay Surround<br>TP Link 7</td><td class="pp">$3,099</td></tr>
+          <tr><td>500<small>megas simétricos</small></td><td class="eq">Nuevo Totalplay TV<br>ONT WiFi 7</td><td class="pp">$1,099</td></tr>
+          <tr><td>1,000<small>megas simétricos</small></td><td class="eq">Nuevo Totalplay TV<br>ONT WiFi 7</td><td class="pp">$1,300</td></tr>
+          <tr><td>5,000<small>megas simétricos</small></td><td class="eq">Nuevo Totalplay TV<br>TP Link WiFi 7</td><td class="pp">$2,599</td></tr>
+          <tr><td>10,000<small>megas simétricos</small></td><td class="eq">Nuevo Totalplay TV<br>TP Link WiFi 7</td><td class="pp">$3,099</td></tr>
         </table>
         <table class="dz-tabla" id="dzTablaNet">
           <tr><th style="text-align:left;">Plan</th><th style="text-align:right;">Pronto pago</th></tr>
+          <tr><td>100<small>megas simétricos</small></td><td class="pp">$599</td></tr>
           <tr><td>150<small>megas simétricos</small></td><td class="pp">$560</td></tr>
           <tr><td>250<small>megas simétricos</small></td><td class="pp">$660</td></tr>
           <tr><td>350<small>megas simétricos</small></td><td class="pp">$760</td></tr>
@@ -5525,7 +5701,7 @@
           <tr><td>5,000<small>megas simétricos</small></td><td class="pp">$2,099</td></tr>
           <tr><td>10,000<small>megas simétricos</small></td><td class="pp">$2,599</td></tr>
         </table>
-        <p class="dz-nota-tabla">Precio mensual de pronto pago con NFL Game Pass en DAZN ya sumado (precio del plan + $100).</p>
+        <p class="dz-nota-tabla">Precio mensual de pronto pago con NFL Game Pass en DAZN ya sumado (precio del plan + $100). <span data-vigencia-de="dazn-promo-dic">🎁 Cliente nuevo: con la promo navideña <strong>el primer mes no paga los $100</strong> (se descuentan en la instalación).</span></p>
 
         <div class="dz-sub">🏆 Beneficios de NFL Game Pass en DAZN</div>
         <ul class="dz-benef">
@@ -5537,6 +5713,7 @@
           <li><strong>Descarga de contenido</strong> para verlo donde quiera.</li>
           <li>Disponible en <strong>más de 200 países</strong>.</li>
         </ul>
+        <img class="dz-foto zoomable" src="dazn-tv.jpg" data-titulo="Todos los partidos, todos los equipos" alt="Todos los partidos, todos los equipos: NFL Game Pass en DAZN" loading="lazy">
         <img class="dz-foto zoomable" src="dazn-accion1.jpg" data-titulo="NFL Game Pass en DAZN" alt="Jugada de un partido de la NFL" loading="lazy">
 
         <div class="dz-sub">🔍 ¿Qué se lleva tu cliente y qué no?</div>
@@ -5589,9 +5766,10 @@
 
         <div class="dz-sub">📋 Reglas de negocio</div>
         <ul class="dz-reglas">
-          <li>Disponible en planes de <strong>150 a 10,000 megas</strong> Totalplay TV + Internet y Totalplay Internet.</li>
+          <li>Disponible en planes de <strong>100 a 10,000 megas</strong> Totalplay TV + Internet y Totalplay Internet.</li>
           <li>Solo disponible como <strong>contratación en Bundle</strong>; no está disponible a la carta.</li>
-          <li><strong>Convive</strong> con los Bundles de Netflix (Estándar con anuncios, Estándar y Premium), Amazon, Disney+ Estándar con anuncios, HBO Max Básico con anuncios y Apple TV.</li>
+          <li><strong>Convive</strong> con los Bundles de Netflix (Estándar con anuncios, Estándar y Premium), Amazon, Disney+ Estándar con anuncios, HBO Max Básico con anuncios, Apple TV y Universal+ con anuncios.</li>
+          <li data-vigencia-de="dazn-promo-dic"><strong>Promo 1er mes sin costo</strong> (clientes nuevos): convive con descuentos por lealtad, promociones sobre adicionales instalables, contenido y streaming, descuento de portabilidad y promociones sobre Nuevo Totalplay TV. Modela como <strong>DAZN PRIMER MES SIN COSTO</strong>.</li>
           <li>Si la cuenta entra en morosidad se suspende el servicio; al salir de morosidad se reactiva automáticamente.</li>
           <li>Toda cuenta cancelada, de forma voluntaria o involuntaria, deja de tener acceso a la aplicación.</li>
           <li>La cancelación de NFL Game Pass en DAZN solo se hace por medio del Centro de Soluciones.</li>
@@ -5599,6 +5777,7 @@
         </ul>
 
         <div class="dz-sub">🎯 Anota una venta con este argumento</div>
+        <div class="dz-speech" data-vigencia-de="dazn-promo-dic"><q>¿Te gusta la NFL? Esta Navidad tu primer mes de NFL Game Pass en DAZN va sin costo, y después son solo $100 adicionales al mes. Todos los partidos en vivo, RedZone, Playoffs y el Super Bowl LXI, en español. ¿Te lo sumo a tu plan?</q></div>
         <div class="dz-speech"><q>¿Te gusta la NFL? Con Totalplay tienes NFL Game Pass en DAZN por solo $100 adicionales al mes. Si lo contrataras directo te costaría $3,100 por temporada: con nosotros ahorras hasta $2,500 y sin plazo forzoso. Todos los partidos en vivo, RedZone, Playoffs y el Super Bowl, en español. ¿Te lo sumo a tu plan?</q></div>
         <img class="dz-foto zoomable" src="dazn-accion2.jpg" data-titulo="NFL Game Pass en DAZN" alt="Jugada de un partido de la NFL" loading="lazy">
 
@@ -6792,7 +6971,6 @@
             <li>+190 canales (122 HD)</li>
             <li><a class="gl-link" href="#gl-anytime">+69h Anytime</a></li>
             <li>Nuevo Totalplay TV (VSB) incluido</li>
-            <li><a class="gl-link" href="#gl-surround">Totalplay Surround</a></li>
             <li>ONT <a class="gl-link" href="#gl-wifi7">WiFi 7</a></li>
           </ul>
           <div class="card-apps"><span class="tag">Netflix</span><span class="tag">Universal+</span><span class="tag">Apple TV</span><span class="tag">Disney+</span></div>
@@ -6805,7 +6983,6 @@
             <li>+190 canales (122 HD)</li>
             <li><a class="gl-link" href="#gl-anytime">+69h Anytime</a></li>
             <li>Nuevo Totalplay TV (VSB) incluido</li>
-            <li><a class="gl-link" href="#gl-surround">Totalplay Surround</a></li>
             <li>ONT <a class="gl-link" href="#gl-wifi7">WiFi 7</a></li>
           </ul>
           <div class="card-apps"><span class="tag">Netflix</span><span class="tag">Apple TV</span><span class="tag">HBO Max</span><span class="tag">Disney+</span><span class="tag">Universal+</span></div>
@@ -6818,7 +6995,6 @@
             <li>+190 canales (122 HD)</li>
             <li><a class="gl-link" href="#gl-anytime">+69h Anytime</a></li>
             <li>Nuevo Totalplay TV (VSB) incluido</li>
-            <li><a class="gl-link" href="#gl-surround">Totalplay Surround</a></li>
             <li>TP Link <a class="gl-link" href="#gl-wifi7">WiFi 7</a></li>
           </ul>
           <div class="card-apps"><span class="tag">Netflix</span><span class="tag">Apple TV</span><span class="tag">HBO Max</span><span class="tag">Disney+</span><span class="tag">Universal+</span></div>
@@ -6831,14 +7007,13 @@
             <li>+190 canales (122 HD)</li>
             <li><a class="gl-link" href="#gl-anytime">+69h Anytime</a></li>
             <li>Nuevo Totalplay TV (VSB) incluido</li>
-            <li><a class="gl-link" href="#gl-surround">Totalplay Surround</a></li>
             <li>TP Link <a class="gl-link" href="#gl-wifi7">WiFi 7</a></li>
           </ul>
           <div class="card-apps"><span class="tag">Netflix</span><span class="tag">Apple TV</span><span class="tag">HBO Max</span><span class="tag">Disney+</span><span class="tag">Universal+</span></div>
           <a class="ads-badge ads gl-link" href="#gl-streaming-anuncios">Con anuncios</a>
         </div>
       </div>
-      <p style="font-size:11.5px;color:#5b7a85;margin-top:14px;">Apps con etiqueta ámbar son promocionales (tiempo limitado); el resto se mantienen incluidas de forma indefinida. En todos los planes las apps se incluyen en su versión con anuncios (Netflix y Disney+ Estándar con anuncios, HBO Max Básico con anuncios, Universal+ con anuncios). En 100 Megas el cliente elige HBO Max o Universal+; en 250 Megas puede elegir el plan con 3 apps ($699) o solo con Netflix ($779). Desde 350 Megas el plan con TV trae el <strong>Nuevo Totalplay TV incluido</strong> como TV principal. En 250, 350, 5,000 y 10,000 Megas recuerda modelar el <strong>Precio Especial</strong> para llegar al precio señalado; en 1,000 Megas <strong>ya no es necesario</strong>.</p>
+      <p style="font-size:11.5px;color:#5b7a85;margin-top:14px;">Apps con etiqueta ámbar son promocionales (tiempo limitado); el resto se mantienen incluidas de forma indefinida. En todos los planes las apps se incluyen en su versión con anuncios (Netflix y Disney+ Estándar con anuncios, HBO Max Básico con anuncios, Universal+ con anuncios). En 100 Megas el cliente elige HBO Max o Universal+; en 250 Megas puede elegir el plan con 3 apps ($699) o solo con Netflix ($779). Desde 350 Megas el plan con TV trae el <strong>Nuevo Totalplay TV incluido</strong> como TV principal; Totalplay Surround ya no viene incluido. En 250, 350, 5,000 y 10,000 Megas recuerda modelar el <strong>Precio Especial</strong> para llegar al precio señalado; en 1,000 Megas <strong>ya no es necesario</strong>.</p>
     </div>
 
     <div id="net" class="tab-panel">
@@ -7533,12 +7708,13 @@
           <h3>🌸 KOIPLAY</h3>
           <p class="price-tag">50% x 3 meses</p>
           <ul>
-            <li>El cliente paga <strong>50% de descuento</strong> el primer, segundo y tercer mes.</li>
-            <li>A partir del 4to mes, paga el precio vigente.</li>
-            <li>Disponible solo en planes Totalplay TV + Internet.</li>
+            <li>El cliente paga <strong>50% de descuento</strong> el primer, segundo y tercer mes ($34.50).</li>
+            <li>A partir del 4to mes, paga el precio vigente ($69 al mes).</li>
+            <li>Clientes nuevos y actuales, planes de 100 a 10,000 megas Totalplay TV + Internet.</li>
             <li>Se contrata desde Telemarketing, App de Ventas, MC, STB y Dashboard Web.</li>
           </ul>
-          <span class="model-code">KOIPLAY POR 3 MESES</span>
+          <div class="mod-tip">🎌 Ánimes destacados, reglas y speech en <a href="#koiplay-seccion" style="color:inherit;font-weight:800;">Unas fiestas in-koi-parables →</a></div>
+          <span class="model-code">KOIPLAY 50% AL MES POR 3 MESES</span>
         </div>
       </div>
     </div>
@@ -7680,7 +7856,7 @@
 
       <details class="gl-item" id="gl-surround">
         <summary>Surround</summary>
-        <p>Es <strong>Totalplay Surround</strong>: el sistema de sonido envolvente que se incluye en los planes de <strong>5,000 y 10,000 Megas</strong>. Se modela como <strong>TOTALPLAY SURROUND - INCLUIDO</strong>.</p>
+        <p>Es <strong>Totalplay Surround</strong>: el sistema de bocinas de sonido envolvente de Totalplay. En diciembre ya <strong>no viene incluido</strong> en los planes de 500 a 10,000 Megas; tu cliente lo puede llevar con el <a href="#kit-vsb-surround" style="color:inherit;font-weight:800;">Kit VSB + Totalplay Surround</a> en planes de 150 a 350 Megas.</p>
       </details>
 
       <details class="gl-item" id="gl-wifi7">
@@ -10093,6 +10269,19 @@ function c3Compartir(){
   return false;
 }
 
+// KOIPLAY 50% por 3 meses: abre WhatsApp con el mensaje listo para el cliente.
+function kpCompartir(){
+  const fin = finDeSeccion('koiplay-seccion');
+  const msg = '¡Hola! 🎄🍿 Estas fiestas en Totalplay tu familia se ANIMA con KOIPLAY: ' +
+    'Hajime no Ippo, Sakura Card Captor, Ranma ½, Beyblade X y mucho anime más.\n\n' +
+    'Te lo dejo con 50% de descuento tus primeros 3 meses: solo $34.50 al mes (después $69).\n\n' +
+    'Aplica en planes Totalplay TV + Internet de 100 a 10,000 megas, para clientes nuevos y actuales. ' +
+    (fin ? 'Vigente al ' + fechaEnPalabras(fin).replace(/ de \d{4}$/, '') + '. ' : '') +
+    '¿Te lo agrego?';
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+  return false;
+}
+
 // ═══════════════════════════════════════════════════════════════════
 //  LIGAS A LAS PLATAFORMAS  ·  único lugar donde viven las URLs
 // ═══════════════════════════════════════════════════════════════════
@@ -10231,12 +10420,13 @@ const MODELADO = {
     auto:'Al modelar las promociones de Apple TV y Universal+, los adicionales se modelan en automático.'
   },
   '500-tv': {
-    titulo:'Planes 500 megas con VSB + Totalplay Surround', img:'mod-500-vsb.jpg',
+    titulo:'Planes 500 megas con Nuevo Totalplay TV', img:'mod-500-vsb.jpg',
     apps:['Netflix Estándar con anuncios','Apple TV','Disney+ Estándar con anuncios','Universal+ con anuncios'],
     paso1:'Después de seleccionar la velocidad, selecciona <strong>Nuevo Totalplay TV</strong> y suma <strong>Netflix Estándar con anuncios</strong> y <strong>Disney+ Estándar con anuncios</strong>.',
     paso2:'Confirma que hayas modelado el plan con <strong>Netflix Estándar con anuncios</strong> y <strong>Disney+ Estándar con anuncios</strong>.',
-    codigos:[['MÁS APPS - APPLE TV INCLUIDO'],['MÁS APPS - NETFLIX INCLUIDO'],['MÁS APPS - UNIVERSAL+ INCLUIDO'],['MÁS APPS - DISNEY+ INCLUIDO'],['NUEVO TOTALPLAY TV INCLUIDO'],['SPEAKERS INCLUIDO']],
-    auto:'Al modelar las promociones de Apple TV y Universal+, los adicionales se modelan en automático.'
+    codigos:[['MÁS APPS - APPLE TV INCLUIDO'],['MÁS APPS - NETFLIX INCLUIDO'],['MÁS APPS - UNIVERSAL+ INCLUIDO'],['MÁS APPS - DISNEY+ INCLUIDO'],['NUEVO TOTALPLAY TV INCLUIDO']],
+    auto:'Al modelar las promociones de Apple TV y Universal+, los adicionales se modelan en automático.',
+    nota:'En diciembre el plan ya <strong>no trae Totalplay Surround</strong>: no modeles SPEAKERS INCLUIDO aunque la infografía lo muestre.'
   },
   '500-sintv': {
     titulo:'Planes 500 megas sin TV', img:'mod-500-sintv.jpg',
@@ -10247,12 +10437,13 @@ const MODELADO = {
     auto:'Al modelar las promociones de Apple TV y Universal+, los adicionales se modelan en automático.'
   },
   '1000-tv': {
-    titulo:'Planes 1,000 a 10,000 megas con VSB + Totalplay Surround', img:'mod-1000-vsb.jpg',
+    titulo:'Planes 1,000 a 10,000 megas con Nuevo Totalplay TV', img:'mod-1000-vsb.jpg',
     apps:['Netflix Estándar con anuncios','Apple TV','Disney+ Estándar con anuncios','Universal+ con anuncios','HBO Max Básico con anuncios'],
     paso1:'Después de seleccionar la velocidad, selecciona <strong>Nuevo Totalplay TV</strong> y suma <strong>Netflix Estándar con anuncios</strong>, <strong>Disney+ Estándar con anuncios</strong> y <strong>HBO Max Básico con anuncios</strong>.',
     paso2:'Confirma que hayas modelado el plan con <strong>Netflix Estándar con anuncios</strong>, <strong>Disney+ Estándar con anuncios</strong> y <strong>HBO Max Básico con anuncios</strong>.',
-    codigos:[['MÁS APPS - APPLE TV INCLUIDO'],['MÁS APPS - NETFLIX INCLUIDO'],['MÁS APPS - UNIVERSAL+ INCLUIDO'],['MÁS APPS - DISNEY+ INCLUIDO'],['MÁS APPS - MAX BÁSICO INCLUIDO'],['NUEVO TOTALPLAY TV INCLUIDO'],['SPEAKERS INCLUIDO'],['PRECIO ESPECIAL','solo en 5,000 y 10,000 megas; en 1,000 ya no es necesario']],
-    auto:'Al modelar las promociones de Apple TV y Universal+, los adicionales se modelan en automático.'
+    codigos:[['MÁS APPS - APPLE TV INCLUIDO'],['MÁS APPS - NETFLIX INCLUIDO'],['MÁS APPS - UNIVERSAL+ INCLUIDO'],['MÁS APPS - DISNEY+ INCLUIDO'],['MÁS APPS - MAX BÁSICO INCLUIDO'],['NUEVO TOTALPLAY TV INCLUIDO'],['PRECIO ESPECIAL','solo en 5,000 y 10,000 megas; en 1,000 ya no es necesario']],
+    auto:'Al modelar las promociones de Apple TV y Universal+, los adicionales se modelan en automático.',
+    nota:'En diciembre estos planes ya <strong>no traen Totalplay Surround</strong>: no modeles SPEAKERS INCLUIDO aunque la infografía lo muestre.'
   },
   '1000-sintv': {
     titulo:'Planes 1,000 a 10,000 megas sin TV', img:'mod-1000-sintv.jpg',
@@ -10408,8 +10599,12 @@ function daznTab(btn, idTabla){
 
 // NFL Game Pass en DAZN: abre WhatsApp con el mensaje listo para el cliente.
 function daznCompartir(){
+  const finPromo = finDeSeccion('dazn-promo-dic');
+  const conPromo = finPromo && !promoVencida(finPromo);
   const msg = '¡Hola! 🏈 ¿Eres fan de la NFL? Ya puedes tener NFL Game Pass en DAZN con tu Totalplay ' +
     'por solo $100 adicionales al mes.\n\n' +
+    (conPromo ? '🎄 Si eres cliente nuevo, tu primer mes va sin costo. Promo vigente al ' +
+      fechaEnPalabras(finPromo) + '.\n\n' : '') +
     'Todos los partidos en vivo y bajo demanda, NFL RedZone, Playoffs y Super Bowl, en español y en Full HD.\n\n' +
     'Contratado directo cuesta $3,100 por temporada: con Totalplay ahorras hasta $2,500 y sin plazo forzoso. ' +
     '¿Te lo sumo a tu plan?';
@@ -10793,7 +10988,11 @@ const SECCIONES = [
   { id:'foxone-seccion',          nav:'navFoxOne',            nombre:'FOX ONE · Todo el deporte',    inicio:'2026-10-27', fin:null },
   { id:'combo3-seccion',          nav:'navCombo3',            nombre:'Combo Especial 3 Apps',        inicio:'2026-12-01', fin:'2026-12-31' },
   { id:'beisbol-seccion',         nav:'navBeisbol',           nombre:'1Baseball Network sin costo',  fin:'2026-11-15' },
+  { id:'koiplay-seccion',         nav:'navKoiplay',           nombre:'KOIPLAY 50% por 3 meses',      inicio:'2026-12-01', fin:'2026-12-31' },
   { id:'dazn-seccion',            nav:'navDazn',              nombre:'NFL Game Pass en DAZN',        inicio:'2026-09-08', fin:null },
+  // Va después de dazn-seccion: es un bloque dentro de ella y sus textos de
+  // vigencia deben pintarse al final, con sus propias fechas.
+  { id:'dazn-promo-dic',          nav:null,                   nombre:'DAZN · 1er mes sin costo',     inicio:'2026-12-01', fin:'2027-01-04' },
   { id:'paramount-seccion',       nav:'navParamount',         nombre:'UFC y ZUFFA por Paramount+',   inicio:'2026-10-01', fin:'2026-10-31' },
   { id:'tips-seccion',            nav:null,                   nombre:'Vende más TIPs',              fin:null },
   { id:'superbundles-seccion',    nav:'navSuperBundles',      nombre:'Vende planes con TV',         inicio:'2026-11-02', fin:'2026-12-31' },
@@ -10828,6 +11027,9 @@ const SECCIONES = [
 // ignoran solos y se pueden borrar de esta lista sin problema.
 const DIAS_AVISOS = 30;
 const AVISOS = [
+  { id:'2026-12-02-koiplay',fecha:'2 de diciembre 2026', texto:'🎣 ¡NUEVA sección "Unas fiestas in-koi-parables"! Tu cliente con plan de 100 a 10,000 megas Totalplay TV + Internet agrega KOIPLAY con 50% de descuento sus primeros 3 meses ($34.50 al mes) y después $69. Aplica para clientes nuevos y actuales. Trae los ánimes destacados (Hajime no Ippo, Sakura Card Captor, Ranma ½ y Beyblade X), reglas, el speech y el mensaje para WhatsApp. Se modela como KOIPLAY 50% AL MES POR 3 MESES. Vigente al 31 de diciembre.' },
+  { id:'2026-12-02-dazn',fecha:'2 de diciembre 2026', texto:'🏈 "Cascabeles, yardas y grandes ventas": NFL Game Pass en DAZN con el PRIMER MES SIN COSTO para clientes nuevos (se descuentan $100 en la instalación; del mes 2 en adelante son $100 adicionales). Ahora aplica de 100 a 10,000 megas, TV + Internet y solo Internet, también con Universal+. Se modela como DAZN PRIMER MES SIN COSTO. Vigente del 1 de diciembre al 4 de enero de 2027.' },
+  { id:'2026-12-02-surround',fecha:'2 de diciembre 2026', texto:'Ajuste en Planes y Megas (comunicado de diciembre V3): los planes con TV de 500 a 10,000 megas ya no traen Totalplay Surround; conservan el Nuevo Totalplay TV incluido y WiFi 7. El modelador ya no pide SPEAKERS INCLUIDO. Planes, precios y promociones siguen vigentes al 31 de diciembre.' },
   { id:'2026-12-01-navidad',fecha:'1 de diciembre 2026', texto:'🎄 ¡En estas fiestas, multiplica tus ventas! La carpeta se vistió de Navidad y Planes y Megas ya trae la oferta de diciembre, vigente al 31: el 350 megas con TV vuelve a traer el Nuevo Totalplay TV incluido ($799), en 1,000 megas ya no se modela el Precio Especial (sigue en 250, 350, 5,000 y 10,000) y el Descuento Especial por 5 meses ahora solo aplica en 150 y 250 megas ($60). El modelador ya lo considera.' },
   { id:'2026-12-01-consecutivo',fecha:'1 de diciembre 2026', texto:'Consecutivo de Promociones de diciembre (1 al 31): el Nuevo Totalplay TV Incluido ahora es desde 350 megas, el Nuevo Totalplay TV por $50 queda solo en 250 megas y se agregan precios Frontera (TV adicional $186, TV por $50 a $47 y Kit VSB + Surround $232). Sale "Tu Experiencia al 100". En Promociones de Contenido siguen HOT GO y entra KOIPLAY, ambos con 50% por 3 meses; salen Stingray Qello y Karaoke.' },
   { id:'2026-12-01-combo3',fecha:'1 de diciembre 2026', texto:'🎁 El Combo Especial 3 Apps sigue en diciembre: Disney+, Apple TV y Amazon Prime por $209 al mes, vigente al 31 de diciembre. Ahora con Todo vale (Hulu en Disney+), Ser Heumann (Apple TV) y la nueva temporada de The Rings of Power (Amazon Prime). Además, la Manteleta y los Vende más TIPs siguen vigentes al 31 de diciembre.' },
@@ -10874,7 +11076,8 @@ const NUEVOS = [
   { navId:'navBeisbol',      tituloId:'hr-titulo',  fecha:'2026-10-12' },
   { navId:'navModelado',     tituloId:'md-titulo',  fecha:'2026-10-01' },
   { navId:'navParamount',    tituloId:'pm-titulo',  fecha:'2026-10-01' },
-  { navId:'navDazn',         tituloId:'dz-titulo',  fecha:'2026-10-01' },
+  { navId:'navDazn',         tituloId:'dz-titulo',  fecha:'2026-12-02' },
+  { navId:'navKoiplay',      tituloId:'kp-titulo',  fecha:'2026-12-02' },
   { navId:'navCombo3',       tituloId:'c3-titulo',  fecha:'2026-12-01' },
   { navId:'navVsb',          tituloId:'vsb-intro-texto', fecha:'2026-09-29' },
   { navId:'navConsecutivo',  tituloId:null,       fecha:'2026-12-01' },
@@ -11088,6 +11291,15 @@ function permisoDeSeccion(id){
   return true;
 }
 
+// Textos sueltos que dependen de una promo registrada en SECCIONES pero viven
+// fuera de su bloque (p. ej. una nota en la tabla de precios). Se marcan con
+// data-vigencia-de="<id>" y se ocultan junto con ella.
+function mostrarLigadosA(id, visible){
+  document.querySelectorAll('[data-vigencia-de="' + id + '"]').forEach(function(el){
+    el.style.display = visible ? '' : 'none';
+  });
+}
+
 // Aplica la regla de vigencia a todas las secciones registradas.
 // Devuelve los nombres de las que quedaron ocultas por vencimiento.
 function aplicarVigencias(){
@@ -11105,6 +11317,7 @@ function aplicarVigencias(){
 
     // Eliminada por el administrador: fuera para todos.
     if(item.eliminada){
+      mostrarLigadosA(item.id, false);
       seccion.style.display = 'none';
       mostrarElemento(item.nav, false);
       mostrarElemento(item.navExtra, false);
@@ -11114,6 +11327,7 @@ function aplicarVigencias(){
     const vencida = promoVencida(item.fin);
 
     if(!vencida){
+      mostrarLigadosA(item.id, true);
       const al = seccion.querySelector('.fox-alerta');
       if(al) al.style.display = 'none';
       const cuerpo = seccion.querySelector('.fox-vencida');
@@ -11131,6 +11345,7 @@ function aplicarVigencias(){
     }
 
     vencidas.push(item.nombre);
+    mostrarLigadosA(item.id, esAdmin);
 
     if(esAdmin){
       seccion.style.display = '';
