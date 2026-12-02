@@ -2372,6 +2372,19 @@
     .c3-fila.combo b{font-size:20px;}
   }
 
+  /* ── PIEZAS NAVIDEÑAS COMPARTIDAS (KOIPLAY, DAZN): título, listón y código ── */
+  .navi-titulo{font-family:'Baloo 2',sans-serif;font-weight:800;line-height:1.02;}
+  .navi-titulo span{display:block;color:#FF3B5C;text-shadow:0 2px 0 #7a0a22;}
+  .navi-titulo b{display:block;color:#fff;}
+  .navi-liston{
+    position:relative;line-height:1;color:#fff;font-family:'Archivo Black',sans-serif;
+    background:linear-gradient(90deg,#9e0f1c,#E3262F 20%,#E3262F 80%,#9e0f1c);
+    border-radius:6px;box-shadow:0 8px 18px rgba(0,0,0,.35);
+  }
+  .navi-liston small{display:block;font-family:'Nunito Sans',sans-serif;font-weight:800;color:#fff;margin-top:6px;}
+  .navi-codigo{display:inline-block;background:linear-gradient(90deg,#9BE15D,#e9f7a8);color:#1d2b05;
+    font-family:inherit;font-weight:800;font-size:13.5px;padding:6px 12px;border-radius:999px;}
+
   /* ── KOIPLAY · UNAS FIESTAS IN-KOI-PARABLES (usa la base .c3-*) ── */
   .kp-block{--c3-lima:#9BE15D;--c3-rosa:#E3262F;}
   .kp-hero{
@@ -2379,31 +2392,23 @@
     border:2px solid #9BE15D;border-radius:22px;padding:22px 16px 0;
     background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0));
   }
-  .kp-titulo{font-family:'Baloo 2',sans-serif;font-weight:800;line-height:1.02;margin:0 0 14px;}
-  .kp-titulo span{display:block;color:#FF3B5C;font-size:30px;text-shadow:0 2px 0 #7a0a22;}
-  .kp-titulo b{display:block;color:#fff;font-size:26px;letter-spacing:1px;}
+  .kp-titulo{margin:0 0 14px;}
+  .kp-titulo span{font-size:30px;}
+  .kp-titulo b{font-size:26px;letter-spacing:1px;}
   .kp-logo{display:block;width:78%;max-width:330px;height:auto;margin:0 auto;}
-  .kp-liston{
-    position:relative;margin:16px -26px 0;padding:12px 10px 14px;
-    background:linear-gradient(90deg,#9e0f1c,#E3262F 20%,#E3262F 80%,#9e0f1c);
-    color:#fff;font-family:'Archivo Black',sans-serif;font-size:28px;line-height:1;
-    transform:rotate(-3deg);box-shadow:0 8px 18px rgba(0,0,0,.35);border-radius:6px;
-  }
-  .kp-liston small{display:block;font-family:'Nunito Sans',sans-serif;font-weight:800;font-size:13px;margin-top:6px;}
+  .kp-liston{margin:16px -26px 0;padding:12px 10px 14px;font-size:28px;transform:rotate(-3deg);}
+  .kp-liston small{font-size:13px;}
   .kp-mascota{display:block;width:120px;height:auto;margin:8px auto -4px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));}
-  .kp-posters{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
-  .kp-posters figure{margin:0;}
-  .kp-posters img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,.35);}
-  .kp-posters figcaption{font-size:12px;font-weight:800;margin-top:5px;text-align:center;}
+  .kp-block .c3-posters{grid-template-columns:repeat(2,1fr);}
+  .kp-block .c3-poster img{aspect-ratio:16/9;border-radius:16px;}
   .kp-modela{display:flex;align-items:center;gap:10px;margin-top:10px;background:#fff;color:var(--ink);border-radius:16px;padding:10px 14px;}
   .kp-modela img{width:56px;height:auto;flex:none;}
   .kp-modela span{display:block;font-size:12px;font-weight:700;color:#5b5370;}
-  .kp-modela code{display:inline-block;margin-top:3px;background:linear-gradient(90deg,#9BE15D,#e9f7a8);color:#1d2b05;font-family:inherit;font-weight:800;font-size:13.5px;padding:6px 12px;border-radius:999px;}
+  .kp-modela code{margin-top:3px;}
   @media (max-width:420px){
     .kp-titulo span{font-size:25px;}
     .kp-titulo b{font-size:21px;}
     .kp-liston{font-size:23px;margin:14px -22px 0;}
-    .kp-posters{gap:7px;}
   }
 
   /* ── MODELADOR DE PLANES (Más Apps) ── */
@@ -2546,29 +2551,21 @@
     background:linear-gradient(165deg,#3B0F8C 0%,#5B1FB0 55%,#2A0A66 100%);
     border:2px solid #9BE15D;border-radius:22px;padding:16px 14px 14px;overflow:hidden;
   }
-  .dz-promo .dz-promo-tit{font-family:'Baloo 2',sans-serif;font-weight:800;line-height:1.02;margin:0 0 10px;}
-  .dz-promo .dz-promo-tit span{display:block;color:#FF3B5C;font-size:25px;text-shadow:0 2px 0 #7a0a22;}
-  .dz-promo .dz-promo-tit b{display:block;color:#fff;font-size:22px;}
+  .dz-promo-tit{margin:0 0 10px;}
+  .dz-promo-tit span{font-size:25px;}
+  .dz-promo-tit b{font-size:22px;}
   .dz-promo-logo{display:block;width:86%;max-width:360px;height:auto;margin:4px auto 0;}
-  .dz-promo-liston{
-    margin:14px -24px 0;padding:11px 10px 12px;transform:rotate(-2.5deg);
-    background:linear-gradient(90deg,#9e0f1c,#E3262F 20%,#E3262F 80%,#9e0f1c);border-radius:6px;
-    font-family:'Archivo Black',sans-serif;font-size:27px;line-height:1;color:#C8F56A;
-    box-shadow:0 8px 18px rgba(0,0,0,.35);
-  }
-  .dz-promo-liston small{display:block;font-family:'Nunito Sans',sans-serif;font-weight:800;font-size:12.5px;color:#fff;margin-top:6px;}
+  .dz-promo-liston{margin:14px -24px 0;padding:11px 10px 12px;font-size:27px;color:#C8F56A;transform:rotate(-2.5deg);}
+  .dz-promo-liston small{font-size:12.5px;}
   .dz-promo-fila{display:flex;align-items:flex-end;gap:10px;margin-top:14px;text-align:left;}
   .dz-promo-fila img{width:110px;height:auto;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4));}
   .dz-promo-fila ul{margin:0;padding-left:18px;font-size:13px;line-height:1.5;}
   .dz-promo-fila li{margin-bottom:3px;}
   .dz-promo-fila strong{color:#C8F56A;}
-  .dz-promo-meses{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
-  .dz-promo-meses div{border-radius:14px;padding:9px 8px;font-size:12px;font-weight:700;line-height:1.3;}
-  .dz-promo-meses b{display:block;font-family:'Space Grotesk',sans-serif;font-size:19px;margin-top:2px;}
-  .dz-promo-meses .m1{background:#C8F56A;color:#1d2b05;}
-  .dz-promo-meses .m2{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);}
+  .dz-comp .m1{background:#C8F56A;color:#1d2b05;}
+  .dz-comp .m2{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);}
   .dz-promo-modela{margin-top:12px;font-size:12px;font-weight:700;}
-  .dz-promo-modela code{display:inline-block;margin-top:4px;background:linear-gradient(90deg,#9BE15D,#e9f7a8);color:#1d2b05;font-family:inherit;font-weight:800;font-size:13.5px;padding:6px 14px;border-radius:999px;}
+  .dz-promo-modela code{margin-top:4px;padding:6px 14px;}
   .dz-promo-vig{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;opacity:.85;}
   @media (max-width:420px){
     .dz-promo-liston{font-size:22px;}
@@ -4621,10 +4618,10 @@
         <span class="c3-tag" style="background:#fff;color:#2B1470;">Anime en Totalplay</span>
       </div>
       <div class="kp-hero">
-        <p class="kp-titulo"><span>Unas fiestas</span><b>in-koi-parables</b></p>
-        <img class="kp-logo" src="koiplay-logo.webp" alt="KOIPLAY">
-        <div class="kp-liston">50% POR 3 MESES<small>Luego, $69 al mes</small></div>
-        <img class="kp-mascota" src="koiplay-mascota.webp" alt="Mascota de KOIPLAY: un pez koi con gorro navideño y palomitas">
+        <p class="navi-titulo kp-titulo"><span>Unas fiestas</span><b>in-koi-parables</b></p>
+        <img class="kp-logo" src="koiplay-logo.webp" alt="KOIPLAY" loading="lazy" decoding="async">
+        <div class="navi-liston kp-liston">50% POR 3 MESES<small>Luego, $69 al mes</small></div>
+        <img class="kp-mascota" src="koiplay-mascota.webp" loading="lazy" decoding="async" alt="Mascota de KOIPLAY: un pez koi con gorro navideño y palomitas">
       </div>
       <p class="c3-lema"><strong>¡Totalplayer!</strong> ¿Listo para que tu cliente se <strong>ANIME</strong> en estas fiestas? Súmale KOIPLAY con la mitad de precio sus primeros 3 meses. 🍿</p>
       <div class="c3-chips">
@@ -4644,11 +4641,11 @@
       </div>
 
       <div class="c3-sub">🎌 Ánimes destacados</div>
-      <div class="kp-posters">
-        <figure><img class="zoomable" src="koiplay-ippo.jpg" data-titulo="Hajime no Ippo · KOIPLAY" alt="Hajime no Ippo: The Fighting!, ya disponible en KOIPLAY" loading="lazy"><figcaption>Hajime no Ippo</figcaption></figure>
-        <figure><img class="zoomable" src="koiplay-sakura.jpg" data-titulo="Sakura Card Captor · KOIPLAY" alt="Cardcaptor Sakura, ya disponible en KOIPLAY" loading="lazy"><figcaption>Sakura Card Captor</figcaption></figure>
-        <figure><img class="zoomable" src="koiplay-ranma.jpg" data-titulo="Ranma ½ · KOIPLAY" alt="Ranma ½, ya disponible en KOIPLAY" loading="lazy"><figcaption>Ranma ½</figcaption></figure>
-        <figure><img class="zoomable" src="koiplay-beyblade.jpg" data-titulo="Beyblade X · KOIPLAY" alt="Beyblade X, ya disponible en KOIPLAY" loading="lazy"><figcaption>Beyblade X</figcaption></figure>
+      <div class="c3-posters">
+        <figure class="c3-poster"><img class="zoomable" src="koiplay-ippo.jpg" data-titulo="Hajime no Ippo · KOIPLAY" alt="Hajime no Ippo: The Fighting!, ya disponible en KOIPLAY" loading="lazy"><figcaption>Hajime no Ippo</figcaption></figure>
+        <figure class="c3-poster"><img class="zoomable" src="koiplay-sakura.jpg" data-titulo="Sakura Card Captor · KOIPLAY" alt="Cardcaptor Sakura, ya disponible en KOIPLAY" loading="lazy"><figcaption>Sakura Card Captor</figcaption></figure>
+        <figure class="c3-poster"><img class="zoomable" src="koiplay-ranma.jpg" data-titulo="Ranma ½ · KOIPLAY" alt="Ranma ½, ya disponible en KOIPLAY" loading="lazy"><figcaption>Ranma ½</figcaption></figure>
+        <figure class="c3-poster"><img class="zoomable" src="koiplay-beyblade.jpg" data-titulo="Beyblade X · KOIPLAY" alt="Beyblade X, ya disponible en KOIPLAY" loading="lazy"><figcaption>Beyblade X</figcaption></figure>
       </div>
 
       <div class="c3-sub">📋 Reglas de negocio</div>
@@ -4674,7 +4671,7 @@
       </div>
       <div class="kp-modela">
         <img src="koiplay-mascota.webp" alt="" loading="lazy">
-        <div><span>Modela como:</span><code>KOIPLAY 50% AL MES POR 3 MESES</code></div>
+        <div><span>Modela como:</span><code class="navi-codigo">KOIPLAY 50% AL MES POR 3 MESES</code></div>
       </div>
       <div class="c3-ojo">⚠️ <strong>Avísale a tu cliente:</strong> el descuento dura 3 meses. Desde el 4° mes KOIPLAY se cobra a su precio vigente ($69 al mes). En planes de solo Internet esta promoción no aplica.</div>
 
@@ -4711,11 +4708,11 @@
         <div class="conoce-fila" style="margin:0 0 12px;"><a class="conoce-link" data-app="dazn"></a></div>
 
         <div class="dz-promo" id="dazn-promo-dic">
-          <p class="dz-promo-tit"><span>Cascabeles, yardas</span><b>y grandes ventas</b></p>
+          <p class="navi-titulo dz-promo-tit"><span>Cascabeles, yardas</span><b>y grandes ventas</b></p>
           <p style="margin:0;font-size:13.5px;font-weight:700;">Totalplayer: en esta temporada anota un touchdown en tus ventas 🎄🏈</p>
-          <img class="dz-promo-logo" src="dazn-logo.webp" alt="NFL Game Pass | DAZN">
-          <div class="dz-promo-liston">1ER MES SIN COSTO<small>Luego, $100 adicionales al costo del plan</small></div>
-          <div class="dz-promo-meses">
+          <img class="dz-promo-logo" src="dazn-logo.webp" alt="NFL Game Pass | DAZN" loading="lazy" decoding="async">
+          <div class="navi-liston dz-promo-liston">1ER MES SIN COSTO<small>Luego, $100 adicionales al costo del plan</small></div>
+          <div class="dz-comp">
             <div class="m1">Mes 1<b>$0</b>se descuentan $100 en la instalación</div>
             <div class="m2">Del mes 2 en adelante<b>+$100</b>al costo de su plan</div>
           </div>
@@ -4727,7 +4724,7 @@
               <li>Con oferta base o con los Bundles de Netflix, Amazon, Disney+, HBO Max, Apple TV y Universal+.</li>
             </ul>
           </div>
-          <div class="dz-promo-modela">Modela como:<br><code>DAZN PRIMER MES SIN COSTO</code></div>
+          <div class="dz-promo-modela">Modela como:<br><code class="navi-codigo">DAZN PRIMER MES SIN COSTO</code></div>
           <span class="dz-promo-vig" data-vigencia-texto>Vigente del 1 de diciembre de 2026 al 4 de enero de 2027.</span>
         </div>
 
@@ -8489,7 +8486,7 @@ function mandarCodigoWhatsApp(){
   const msg = 'Hola ' + primerNombre(rpNombre) + ', tu código temporal para entrar a la app de ventas es *' + rpCodigo + '*.\n\n' +
               'Escribe tu número de empleado y, donde va el PIN, pon este código. Luego la app te pide crear tu PIN nuevo.\n\n' +
               'Vale hasta el ' + rpVence + '. No se lo compartas a nadie.';
-  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+  abrirWhatsApp(msg);
 }
 
 function copiarCodigoReset(){
@@ -8722,15 +8719,21 @@ function c3Verificar(btn){
   }
 }
 
+// Abre WhatsApp con el mensaje listo para que el asesor elija a quién mandarlo.
+function abrirWhatsApp(msg){
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
 // Combo Especial 3 Apps: abre WhatsApp con el mensaje listo para el cliente.
 function c3Compartir(){
+  const fin = finDeSeccion('combo3-seccion');
   const msg = '¡Hola! 🎄 Esta Navidad en Totalplay tengo para ti el Combo Especial 3 Apps: ' +
     'Disney+ Estándar con anuncios + Apple TV + Amazon Prime por solo $209 al mes 🍿\n\n' +
     'Por separado pagarías $447 al mes: te ahorras $238 cada mes, ¡casi 53%!\n\n' +
     'Aplica en planes de 100 a 10,000 megas, para clientes nuevos y actuales. ' +
-    (finDeSeccion('combo3-seccion') ? 'Vigente al ' + fechaEnPalabras(finDeSeccion('combo3-seccion')).replace(/ de \d{4}$/, '') + '. ' : '') +
+    (fin ? 'Vigente al ' + fechaCorta(fin) + '. ' : '') +
     '¿Te lo agrego?';
-  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+  abrirWhatsApp(msg);
   return false;
 }
 
@@ -8741,9 +8744,9 @@ function kpCompartir(){
     'Hajime no Ippo, Sakura Card Captor, Ranma ½, Beyblade X y mucho anime más.\n\n' +
     'Te lo dejo con 50% de descuento tus primeros 3 meses: solo $34.50 al mes (después $69).\n\n' +
     'Aplica en planes Totalplay TV + Internet de 100 a 10,000 megas, para clientes nuevos y actuales. ' +
-    (fin ? 'Vigente al ' + fechaEnPalabras(fin).replace(/ de \d{4}$/, '') + '. ' : '') +
+    (fin ? 'Vigente al ' + fechaCorta(fin) + '. ' : '') +
     '¿Te lo agrego?';
-  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+  abrirWhatsApp(msg);
   return false;
 }
 
@@ -8999,7 +9002,7 @@ function fxCompartir(){
     'hasta en 5 dispositivos al mismo tiempo 📱\n\n' +
     '🚀 Promoción de lanzamiento: solo $145 al mes tus primeros 3 meses (después $225), ' +
     'con cargo a tu estado de cuenta Totalplay.\n\n¿Te lo sumo para que no te pierdas ni un partido?';
-  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+  abrirWhatsApp(msg);
   return false;
 }
 
@@ -9012,7 +9015,7 @@ function daznTab(btn, idTabla){
 // NFL Game Pass en DAZN: abre WhatsApp con el mensaje listo para el cliente.
 function daznCompartir(){
   const finPromo = finDeSeccion('dazn-promo-dic');
-  const conPromo = finPromo && !promoVencida(finPromo);
+  const conPromo = finPromo && seccionVigente('dazn-promo-dic');
   const msg = '¡Hola! 🏈 ¿Eres fan de la NFL? Ya puedes tener NFL Game Pass en DAZN con tu Totalplay ' +
     'por solo $100 adicionales al mes.\n\n' +
     (conPromo ? '🎄 Si eres cliente nuevo, tu primer mes va sin costo. Promo vigente al ' +
@@ -9020,7 +9023,7 @@ function daznCompartir(){
     'Todos los partidos en vivo y bajo demanda, NFL RedZone, Playoffs y Super Bowl, en español y en Full HD.\n\n' +
     'Contratado directo cuesta $3,100 por temporada: con Totalplay ahorras hasta $2,500 y sin plazo forzoso. ' +
     '¿Te lo sumo a tu plan?';
-  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+  abrirWhatsApp(msg);
   return false;
 }
 
@@ -9397,8 +9400,7 @@ const SECCIONES = [
   { id:'combo3-seccion',          nav:'navCombo3',            nombre:'Combo Especial 3 Apps',        inicio:'2026-12-01', fin:'2026-12-31' },
   { id:'koiplay-seccion',         nav:'navKoiplay',           nombre:'KOIPLAY 50% por 3 meses',      inicio:'2026-12-01', fin:'2026-12-31' },
   { id:'dazn-seccion',            nav:'navDazn',              nombre:'NFL Game Pass en DAZN',        inicio:'2026-09-08', fin:null },
-  // Va después de dazn-seccion: es un bloque dentro de ella y sus textos de
-  // vigencia deben pintarse al final, con sus propias fechas.
+  // Bloque dentro de dazn-seccion con su propia vigencia (ver propiosDe).
   { id:'dazn-promo-dic',          nav:null,                   nombre:'DAZN · 1er mes sin costo',     inicio:'2026-12-01', fin:'2027-01-04' },
   { id:'tips-seccion',            nav:null,                   nombre:'Vende más TIPs',              fin:null },
   { id:'superbundles-seccion',    nav:'navSuperBundles',      nombre:'Vende planes con TV',         inicio:'2026-11-02', fin:'2026-12-31' },
@@ -9608,19 +9610,37 @@ function rangoVigenciaTexto(inicio, fin){
 //   <span data-vigencia-fin="corta"> → "31 de octubre"
 function pintarTextosDeVigencia(seccion, item){
   const texto = rangoVigenciaTexto(item.inicio, item.fin);
-  seccion.querySelectorAll('[data-vigencia-texto]').forEach(function(el){
+  propiosDe(seccion, '[data-vigencia-texto]').forEach(function(el){
     el.textContent = texto;
   });
-  seccion.querySelectorAll('[data-vigencia-rango]').forEach(function(el){
+  propiosDe(seccion, '[data-vigencia-rango]').forEach(function(el){
     el.textContent = texto ? texto.replace(/^Vigente /, '').replace(/\.$/, '')
                                   .replace(/^./, function(c){ return c.toUpperCase(); }) : '';
   });
-  seccion.querySelectorAll('[data-vigencia-fin]').forEach(function(el){
+  propiosDe(seccion, '[data-vigencia-fin]').forEach(function(el){
     if(!item.fin){ el.textContent = 'sin fecha de término'; return; }
-    const completa = fechaEnPalabras(item.fin);
     el.textContent = el.getAttribute('data-vigencia-fin') === 'corta'
-      ? completa.replace(/ de \d{4}$/, '') : completa;
+      ? fechaCorta(item.fin) : fechaEnPalabras(item.fin);
   });
+}
+
+// Elementos de una sección que le pertenecen a ella y no a otra sección
+// registrada que viva anidada dentro (p. ej. #dazn-promo-dic dentro de
+// #dazn-seccion). Así cada una pinta sus fechas y alertas sin importar el
+// orden de SECCIONES.
+function propiosDe(seccion, selector){
+  const registradas = new Set(SECCIONES.map(function(s){ return s.id; }));
+  return Array.prototype.filter.call(seccion.querySelectorAll(selector), function(el){
+    for(let p = el.parentElement; p && p !== seccion; p = p.parentElement){
+      if(p.id && registradas.has(p.id)) return false;
+    }
+    return true;
+  });
+}
+
+// "31 de diciembre de 2026" → "31 de diciembre".
+function fechaCorta(iso){
+  return fechaEnPalabras(iso).replace(/ de \d{4}$/, '');
 }
 
 // Fecha de término vigente de una sección (la del archivo o la que guardó
@@ -9628,6 +9648,12 @@ function pintarTextosDeVigencia(seccion, item){
 function finDeSeccion(id){
   const s = SECCIONES.find(function(x){ return x.id === id; });
   return s && s.fin ? s.fin : null;
+}
+
+// ¿La sección sigue al aire? (registrada, no eliminada y sin vencer).
+function seccionVigente(id){
+  const s = SECCIONES.find(function(x){ return x.id === id; });
+  return !!s && !s.eliminada && !promoVencida(s.fin);
 }
 
 function mostrarElemento(id, visible){
@@ -9638,7 +9664,7 @@ function mostrarElemento(id, visible){
 
 // Inserta (una sola vez) el recuadro de aviso de vencimiento dentro de la sección.
 function avisoDeVencimiento(seccion, item){
-  let al = seccion.querySelector('.fox-alerta');
+  let al = propiosDe(seccion, '.fox-alerta')[0];
   if(!al){
     al = document.createElement('div');
     al.className = 'fox-alerta';
@@ -9666,20 +9692,19 @@ function permisoDeSeccion(id){
   return true;
 }
 
-// Textos sueltos que dependen de una promo registrada en SECCIONES pero viven
-// fuera de su bloque (p. ej. una nota en la tabla de precios). Se marcan con
-// data-vigencia-de="<id>" y se ocultan junto con ella.
-function mostrarLigadosA(id, visible){
-  document.querySelectorAll('[data-vigencia-de="' + id + '"]').forEach(function(el){
-    el.style.display = visible ? '' : 'none';
-  });
-}
-
 // Aplica la regla de vigencia a todas las secciones registradas.
 // Devuelve los nombres de las que quedaron ocultas por vencimiento.
 function aplicarVigencias(){
   const esAdmin = normPuesto(puestoActual) === PUESTO_ADMIN;
   const vencidas = [];
+
+  // Textos sueltos que dependen de una sección registrada pero viven fuera
+  // de su bloque (p. ej. una nota en la tabla de precios): se marcan con
+  // data-vigencia-de="<id>" y se muestran u ocultan junto con ella.
+  const ligados = {};
+  document.querySelectorAll('[data-vigencia-de]').forEach(function(el){
+    (ligados[el.dataset.vigenciaDe] = ligados[el.dataset.vigenciaDe] || []).push(el);
+  });
 
   SECCIONES.forEach(function(item){
     const seccion = document.getElementById(item.id);
@@ -9690,49 +9715,36 @@ function aplicarVigencias(){
     // texto cambia solo.
     pintarTextosDeVigencia(seccion, item);
 
-    // Eliminada por el administrador: fuera para todos.
+    const vencida = !item.eliminada && promoVencida(item.fin);
+    // true / false = mostrar u ocultar; null = la visibilidad la decide otra
+    // parte del código (ver permisoDeSeccion).
+    let visible;
+
     if(item.eliminada){
-      mostrarLigadosA(item.id, false);
-      seccion.style.display = 'none';
-      mostrarElemento(item.nav, false);
-      mostrarElemento(item.navExtra, false);
-      return;
-    }
-
-    const vencida = promoVencida(item.fin);
-
-    if(!vencida){
-      mostrarLigadosA(item.id, true);
-      const al = seccion.querySelector('.fox-alerta');
-      if(al) al.style.display = 'none';
-      const cuerpo = seccion.querySelector('.fox-vencida');
-      if(cuerpo) cuerpo.classList.remove('fox-vencida');
-
+      // Eliminada por el administrador: fuera para todos.
+      visible = false;
+    } else if(!vencida){
+      propiosDe(seccion, '.fox-alerta').forEach(function(al){ al.style.display = 'none'; });
+      propiosDe(seccion, '.fox-vencida').forEach(function(c){ c.classList.remove('fox-vencida'); });
       // Vuelve a mostrarla: pudo haber estado oculta por una vigencia
       // anterior o porque el administrador la había quitado.
-      const permitido = permisoDeSeccion(item.id);
-      if(permitido !== null){
-        seccion.style.display = permitido ? '' : 'none';
-        mostrarElemento(item.nav, permitido);
-        mostrarElemento(item.navExtra, permitido);
+      visible = permisoDeSeccion(item.id);
+    } else {
+      vencidas.push(item.nombre);
+      // Vencida: solo el Director Distrital la sigue viendo, con su aviso.
+      visible = esAdmin;
+      if(esAdmin){
+        avisoDeVencimiento(seccion, item);
+        const cuerpo = seccion.firstElementChild && seccion.firstElementChild.nextElementSibling;
+        if(cuerpo) cuerpo.classList.add('fox-vencida');
       }
-      return;
     }
 
-    vencidas.push(item.nombre);
-    mostrarLigadosA(item.id, esAdmin);
-
-    if(esAdmin){
-      seccion.style.display = '';
-      mostrarElemento(item.nav, true);
-      mostrarElemento(item.navExtra, true);
-      avisoDeVencimiento(seccion, item);
-      const cuerpo = seccion.firstElementChild && seccion.firstElementChild.nextElementSibling;
-      if(cuerpo) cuerpo.classList.add('fox-vencida');
-    } else {
-      seccion.style.display = 'none';
-      mostrarElemento(item.nav, false);
-      mostrarElemento(item.navExtra, false);
+    (ligados[item.id] || []).forEach(function(el){ el.style.display = visible === false ? 'none' : ''; });
+    if(visible !== null){
+      seccion.style.display = visible ? '' : 'none';
+      mostrarElemento(item.nav, visible);
+      mostrarElemento(item.navExtra, visible);
     }
   });
 
@@ -10103,7 +10115,7 @@ function tpzEnviar(){
   }
   const liga = TPZ_URL + '?tel=' + tel;
   const texto = 'Contesta este test rápido y te ayudo a elegir el internet que más te conviene 👉 ' + liga;
-  window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank');
+  abrirWhatsApp(texto);
   return false;
 }
 
